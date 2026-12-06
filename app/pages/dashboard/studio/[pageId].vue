@@ -133,7 +133,11 @@ useSeoMeta({
 			<div class="flex w-full flex-col gap-6">
 				<UError v-if="error" :error="error" />
 				<template v-else>
-					<div v-if="page && page.status === 'active'" class="flex justify-end">
+					<!-- Community pages are public only after their first review: before that the link would 404. -->
+					<div
+						v-if="page && page.status === 'active' && (page.category !== 'community' || page.reviewed_at)"
+						class="flex justify-end"
+					>
 						<UButton
 							:to="shopPagePath(page)"
 							target="_blank"

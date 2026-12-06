@@ -353,7 +353,14 @@ const viewerCosmetics = computed(() =>
 								]"
 							/>
 						</UFormField>
-						<UFormField label="Listed" description="Unlisted items are only reachable by link.">
+						<UFormField
+							label="Listed"
+							:description="
+								isCommunity
+									? 'Unlisted items are only reachable by link and don\'t count toward your page: it shows up in the shop list only once it has an approved, listed item.'
+									: 'Unlisted items are only reachable by link.'
+							"
+						>
 							<USwitch v-model="form.listed" :disabled="locked" />
 						</UFormField>
 						<UFormField label="Collection">
