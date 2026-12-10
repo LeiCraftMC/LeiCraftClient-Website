@@ -9,7 +9,7 @@ This page takes you from nothing to wearing your first cape. Each step links to 
 
 - **Minecraft Java Edition**, bought and signed in with your Microsoft account. Offline (cracked) accounts can see capes but can't link an account, so they can't wear one.
 - **A Discord account.** Your LeiCraftClient account is your Discord account.
-- **Minecraft 26.3.** LeiCraftClient needs exactly this version. See [Requirements](/docs/getting-started/requirements).
+- **Minecraft 26.4.** LeiCraftClient needs exactly this version. See [Requirements](/docs/getting-started/requirements).
 
 ## Pick your launcher
 
@@ -44,7 +44,7 @@ cards:
     to: /docs/install/quilt
   - icon: i-lucide-circle-slash
     title: NeoForge
-    description: Not possible for Minecraft 26.3 yet. Read why and what to do instead.
+    description: Not possible for Minecraft 26.4 yet. Read why and what to do instead.
     to: /docs/install/neoforge
 ---
 ::
@@ -52,16 +52,16 @@ cards:
 ## The five steps
 
 ::steps{level="3"}
-### Install Fabric for Minecraft 26.3
+### Install Fabric for Minecraft 26.4
 
-Set up Minecraft 26.3 with Fabric Loader 0.19.5 or newer. Follow the guide for your launcher from the list above.
+Set up Minecraft 26.4 with Fabric Loader 0.20.1 or newer. Follow the guide for your launcher from the list above.
 
 ### Add the three mods
 
 Put these three files into your `mods` folder:
 
 - **LeiCraftClient** from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient)
-- **Fabric API** for 26.3 from [Modrinth](https://modrinth.com/mod/fabric-api)
+- **Fabric API** for 26.4 from [Modrinth](https://modrinth.com/mod/fabric-api)
 - **Fabric Language Kotlin** 1.14.2 or newer from [Modrinth](https://modrinth.com/mod/fabric-language-kotlin)
 
 :::warning

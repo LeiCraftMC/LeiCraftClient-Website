@@ -91,7 +91,7 @@ The mod doesn't update itself. Download the new file and put it in your `mods` f
 
 ## Window title
 
-The game window's title starts with **LeiCraftClient** and the mod version, followed by Minecraft's normal title, for example `LeiCraftClient <version> | Minecraft* 26.3`. If another mod changes the title, LeiCraftClient leaves it alone.
+The game window's title starts with **LeiCraftClient** and the mod version, followed by Minecraft's normal title, for example `LeiCraftClient <version> | Minecraft* 26.4`. If another mod changes the title, LeiCraftClient leaves it alone.
 
 ## Config file
 

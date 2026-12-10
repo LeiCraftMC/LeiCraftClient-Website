@@ -8,6 +8,7 @@
 
 import { useMinecraftAccountsStore } from "~/composables/stores/useMinecraftAccountsStore";
 import { useOnboardingStore } from "~/composables/stores/useOnboardingStore";
+import { useSocialStore } from "~/composables/stores/useSocialStore";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 
 definePageMeta({
@@ -73,6 +74,8 @@ onMounted(async () => {
 	await useUserInfoStore().refresh();
 	await useMinecraftAccountsStore().clear();
 	await useOnboardingStore().clear();
+	await useSocialStore().clear();
+	void useSocialStore().refresh();
 
 	const target = result.data.redirect_path ?? "/dashboard";
 	await navigateTo(target, { replace: true });

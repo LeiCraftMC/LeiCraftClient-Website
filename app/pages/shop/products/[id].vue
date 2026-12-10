@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useMinecraftAccountsStore } from "~/composables/stores/useMinecraftAccountsStore";
+import { useSocialStore } from "~/composables/stores/useSocialStore";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 
 const route = useRoute();
@@ -25,6 +26,8 @@ if (!result.value?.success) {
 }
 
 const product = computed(() => (result.value?.success ? result.value.data : null));
+// the like count after a like/unlike here, so the stat matches the heart
+const social = useSocialStore();
 
 usePageSeo({
 	title: `${product.value?.name} — ${product.value?.type === "cape" ? "Cape" : "Cosmetic"} by ${product.value?.page.name} — LeiCraftClient`,
@@ -280,7 +283,16 @@ async function equip() {
 						</UBadge>
 						<UBadge v-else color="success" variant="soft" icon="i-lucide-gift">Free</UBadge>
 					</div>
-					<h1 class="text-3xl font-bold text-white">{{ product.name }}</h1>
+					<div class="flex items-start justify-between gap-3">
+						<h1 class="min-w-0 text-3xl font-bold text-white">{{ product.name }}</h1>
+						<CatalogLikeButton
+							class="mt-1 shrink-0"
+							size="md"
+							:product-id="product.id"
+							:product-name="product.name"
+							:count="product.like_count"
+						/>
+					</div>
 					<NuxtLink
 						:to="shopPagePath(product.page)"
 						class="inline-flex items-center gap-2 text-slate-300 hover:text-primary-300"
@@ -392,9 +404,15 @@ async function equip() {
 				<div class="grid grid-cols-2 gap-3 text-sm">
 					<div class="rounded-lg border border-slate-800 bg-slate-900/40 p-3">
 						<p class="text-slate-500">Worn by</p>
-						<p class="text-lg font-semibold text-white">{{ product.equip_count }}</p>
+						<p class="text-lg font-semibold text-white">{{ formatCount(product.equip_count) }}</p>
 					</div>
 					<div class="rounded-lg border border-slate-800 bg-slate-900/40 p-3">
+						<p class="text-slate-500">Likes</p>
+						<p class="text-lg font-semibold text-white">
+							{{ formatCount(social.likeCount(product.id, product.like_count)) }}
+						</p>
+					</div>
+					<div class="col-span-2 rounded-lg border border-slate-800 bg-slate-900/40 p-3">
 						<p class="text-slate-500">Published</p>
 						<p class="font-semibold text-white">{{ formatDate(product.published_at) }}</p>
 					</div>

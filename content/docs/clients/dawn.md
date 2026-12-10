@@ -6,13 +6,13 @@ description: Add LeiCraftClient to a modded Fabric profile in Dawn, the client t
 Feather Client is now called **Dawn**: InPvP bought Feather on 21 May 2026 and renamed it (https://dawn.gg). Like Feather, Dawn lets you add your own Fabric mods. Modded profiles have a **Mods** tab with a Modrinth browser, and LeiCraftClient is on Modrinth — so that's the easiest way in.
 
 ::warning
-LeiCraftClient needs **Minecraft 26.3** exactly. At the time of writing we couldn't confirm that Dawn offers 26.3. Check the version list when you create the profile. If 26.3 isn't there yet, use another launcher for LeiCraftClient, for example the [Modrinth App](/docs/install/modrinth-app) or [Prism Launcher](/docs/install/prism-launcher).
+LeiCraftClient needs **Minecraft 26.4** exactly. At the time of writing we couldn't confirm that Dawn offers 26.4. Check the version list when you create the profile. If 26.4 isn't there yet, use another launcher for LeiCraftClient, for example the [Modrinth App](/docs/install/modrinth-app) or [Prism Launcher](/docs/install/prism-launcher).
 ::
 
 ## What you need
 
 - The **Dawn** launcher, signed in with your Microsoft account.
-- Three mods for 26.3 — all on Modrinth, so you can add them from Dawn's **Mods** tab:
+- Three mods for 26.4 — all on Modrinth, so you can add them from Dawn's **Mods** tab:
   - **LeiCraftClient** — [Modrinth](https://modrinth.com/mod/leicraftclient), also on the [download page](/download).
   - **Fabric API** — [Modrinth](https://modrinth.com/mod/fabric-api).
   - **Fabric Language Kotlin** 1.14.2 or newer — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
@@ -28,9 +28,9 @@ Open **Profiles**, click **New profile** and choose **Modded**.
 
 Pick **With Dawn** or **Without Dawn**. **With Dawn** keeps Dawn's own features in the profile. If LeiCraftClient gives you trouble later, try a **Without Dawn** profile to see whether Dawn's own mods are in the way.
 
-### Pick 26.3 and Fabric
+### Pick 26.4 and Fabric
 
-Choose **26.3** as the version and **Fabric** as the loader — not Forge or NeoForge. Then click **Create Profile**.
+Choose **26.4** as the version and **Fabric** as the loader — not Forge or NeoForge. Then click **Create Profile**.
 
 ### Add the mods
 

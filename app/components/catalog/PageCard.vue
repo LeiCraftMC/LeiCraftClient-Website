@@ -29,6 +29,15 @@ defineProps<{
 				{{ page.description || CATEGORY_INFO[page.category].description }}
 			</p>
 		</div>
-		<UBadge color="neutral" variant="soft">{{ page.product_count }} items</UBadge>
+		<div class="flex shrink-0 flex-col items-end gap-1">
+			<UBadge color="neutral" variant="soft">{{ page.product_count }} items</UBadge>
+			<span
+				v-if="page.category !== 'official'"
+				class="flex items-center gap-1 text-xs tabular-nums text-slate-500"
+			>
+				<UIcon name="i-lucide-users" />
+				{{ formatCount(page.follower_count) }}
+			</span>
+		</div>
 	</NuxtLink>
 </template>

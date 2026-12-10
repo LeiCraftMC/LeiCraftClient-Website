@@ -65,11 +65,10 @@ const breadcrumbs = computed(() => {
 						by {{ page.owner.display_name }}
 					</div>
 				</div>
-				<ReportButton
-					v-if="!isSinglePageCategory(page.category)"
-					target-type="page"
-					:target-id="page.id"
-				/>
+				<div v-if="!isSinglePageCategory(page.category)" class="flex flex-wrap items-center gap-3">
+					<CatalogFollowButton :page-id="page.id" :count="page.follower_count" />
+					<ReportButton target-type="page" :target-id="page.id" />
+				</div>
 			</div>
 
 			<p v-if="page.description" class="max-w-3xl whitespace-pre-line text-slate-300">

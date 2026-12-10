@@ -1,6 +1,6 @@
 ---
 title: Install with Prism Launcher
-description: Create a Fabric 26.3 instance in Prism Launcher and add LeiCraftClient with its dependencies.
+description: Create a Fabric 26.4 instance in Prism Launcher and add LeiCraftClient with its dependencies.
 ---
 
 Prism Launcher keeps every setup in its own instance, so your LeiCraftClient setup doesn't touch your other modpacks. Its built-in mod browser can download LeiCraftClient from Modrinth and pick up its dependencies.
@@ -17,8 +17,8 @@ Prism Launcher keeps every setup in its own instance, so your LeiCraftClient set
 
 1. Click **Add Instance**.
 2. On the left, choose **Custom**.
-3. Pick Minecraft **26.3** from the version list.
-4. Under **Mod Loader**, choose **Fabric**. The newest loader version is fine (0.19.5 or newer).
+3. Pick Minecraft **26.4** from the version list.
+4. Under **Mod Loader**, choose **Fabric**. The newest loader version is fine (0.20.1 or newer).
 5. Give the instance a name and click **OK**.
 
 ### Open the mod list
@@ -63,7 +63,7 @@ You can already see other players' capes and cosmetics. To wear your own, link y
 ## Troubleshooting
 
 - **The game stops with an error about missing or incompatible mods.** The error names the missing mod. Most often it is **Fabric Language Kotlin** or **Fabric API**. Add it with **Download Mods**.
-- **LeiCraftClient isn't in the search.** Check that the instance is on **26.3** with **Fabric** (or Quilt) as the mod loader.
-- **You already have a 26.3 instance with other mods.** You can add LeiCraftClient there too, as long as it runs Fabric.
+- **LeiCraftClient isn't in the search.** Check that the instance is on **26.4** with **Fabric** (or Quilt) as the mod loader.
+- **You already have a 26.4 instance with other mods.** You can add LeiCraftClient there too, as long as it runs Fabric.
 
 More help: [Troubleshooting](/docs/using/troubleshooting).

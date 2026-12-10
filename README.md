@@ -50,7 +50,8 @@ bun run api-client:generate
 | `/` | everyone | Landing page: 3D showcase of one random player's look (`/v1/players/showcase`), compatibility, features, creators, FAQ |
 | `/features`, `/creators`, `/about` | everyone | Marketing pages: features, creator programme, philosophy and open source |
 | `/docs`, `/docs/**` | everyone | Docs: install guides (loaders, launchers, other clients), using the client, creating content |
-| `/shop` | everyone | Catalog overview |
+| `/shop` | everyone | Shop front: rows (Recommended — personal when signed in, Trending, New, From pages you follow) above the full grid (`?sort=` preselects its order) |
+| `/shop/following` | signed in | Feed of followed pages, followed pages, liked items |
 | `/shop/official` | everyone | The official LeiCraftClient page (there is only one) with its collections and items |
 | `/shop/partner`, `/shop/community`, `/shop/<category>/<slug>` | everyone | Partner and community pages |
 | `/shop/products/<id>`, `/shop/collections/<id>` | everyone | Item and collection pages with 3D preview, "Equip" and "Save to wardrobe" |
@@ -64,7 +65,7 @@ bun run api-client:generate
 | `/dashboard/inventory` | signed in | Redeem codes (`?code=` prefills) and owned exclusives |
 | `/dashboard/accounts` | signed in | Linked Minecraft accounts |
 | `/dashboard/settings`, `/dashboard/apikeys` | signed in | Account (Discord profile, delete account) and API keys |
-| `/dashboard/studio`, `/dashboard/studio/<pageId>/…` | page members, admins | Creator Studio: items, variants, collections, redeem codes, grants, members, page profile |
+| `/dashboard/studio`, `/dashboard/studio/<pageId>/…` | page members, admins | Creator Studio: items, variants, shop image capture for cosmetics, collections, redeem codes, grants, members, page profile. "My pages" lists only your own pages (admins: plus the official page); admins open any other page from Moderation → Pages → Manage |
 | `/dashboard/moderation`, `…/pages`, `…/reports`, `…/users` | moderators, admins | Review queue, page profile reviews, reports, bans |
 | `/dashboard/admin/users`, `/dashboard/admin/audit-log` | admins | Roles, account deletion, audit log |
 | `/dashboard/admin/releases`, `…/new`, `…/<version>` | admins | Publish mod releases (new GitLab release or import an existing one), changelog, build and Modrinth status, retry |

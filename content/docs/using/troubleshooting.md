@@ -14,11 +14,11 @@ LeiCraftClient needs three other things. If one is missing or too old, Fabric Lo
 | Name in the error | Fix |
 | --- | --- |
 | `fabric-language-kotlin` | Install **Fabric Language Kotlin** 1.14.2 or newer from [Modrinth](https://modrinth.com/mod/fabric-language-kotlin). This is the one people forget. |
-| `fabric-api` | Install **Fabric API** for 26.3 from [Modrinth](https://modrinth.com/mod/fabric-api). |
-| `fabricloader` | Your Fabric Loader is too old. Install **0.19.5** or newer. |
-| `minecraft` | Wrong Minecraft version. This release of LeiCraftClient needs exactly **26.3**. |
+| `fabric-api` | Install **Fabric API** for 26.4 from [Modrinth](https://modrinth.com/mod/fabric-api). |
+| `fabricloader` | Your Fabric Loader is too old. Install **0.20.1** or newer. |
+| `minecraft` | Wrong Minecraft version. This release of LeiCraftClient needs exactly **26.4**. |
 
-Always download the file for **Minecraft 26.3** and **Fabric**. Keep only one file of each mod in the `mods` folder, and delete old LeiCraftClient files after an update. All versions are listed in [Requirements](/docs/getting-started/requirements).
+Always download the file for **Minecraft 26.4** and **Fabric**. Keep only one file of each mod in the `mods` folder, and delete old LeiCraftClient files after an update. All versions are listed in [Requirements](/docs/getting-started/requirements).
 
 ### The game crashes
 

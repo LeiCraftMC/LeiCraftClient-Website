@@ -64,3 +64,17 @@ export function createDefaultSkin(): HTMLCanvasElement {
 	cached = canvas;
 	return canvas;
 }
+
+/**
+ * The mannequin at `opacity` (0–1) — the "ghost" a cosmetic is shown on for its shop image, so the
+ * cosmetic stands out while its position on the body stays clear.
+ */
+export function createGhostSkin(opacity: number): HTMLCanvasElement {
+	const canvas = document.createElement("canvas");
+	canvas.width = 64;
+	canvas.height = 64;
+	const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+	ctx.globalAlpha = Math.min(1, Math.max(0, opacity));
+	ctx.drawImage(createDefaultSkin(), 0, 0);
+	return canvas;
+}

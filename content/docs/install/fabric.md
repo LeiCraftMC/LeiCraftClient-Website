@@ -1,6 +1,6 @@
 ---
 title: Install with the Fabric installer
-description: Set up Fabric for Minecraft 26.3 in the official Minecraft Launcher, then add LeiCraftClient and its two dependencies.
+description: Set up Fabric for Minecraft 26.4 in the official Minecraft Launcher, then add LeiCraftClient and its two dependencies.
 ---
 
 This is the official way to play with Fabric mods in the normal Minecraft Launcher. The Fabric installer adds a Fabric profile to the launcher, and you put the mods into the `mods` folder yourself.
@@ -9,10 +9,10 @@ This is the official way to play with Fabric mods in the normal Minecraft Launch
 
 - The official **Minecraft Launcher** with Minecraft Java Edition.
 - The **LeiCraftClient** jar from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient).
-- **Fabric API** for 26.3 from [Modrinth](https://modrinth.com/mod/fabric-api).
+- **Fabric API** for 26.4 from [Modrinth](https://modrinth.com/mod/fabric-api).
 - **Fabric Language Kotlin** 1.14.2 or newer from [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
 
-When you download Fabric API and Fabric Language Kotlin, pick a file made for **Minecraft 26.3** and **Fabric**. All versions are listed in [Requirements](/docs/getting-started/requirements).
+When you download Fabric API and Fabric Language Kotlin, pick a file made for **Minecraft 26.4** and **Fabric**. All versions are listed in [Requirements](/docs/getting-started/requirements).
 
 ## Install
 
@@ -63,8 +63,8 @@ java -jar fabric-installer.jar
 ### Choose the settings
 
 1. Stay on the **Client** tab.
-2. **Minecraft Version:** choose **26.3**. Leave **Show snapshots** off.
-3. **Loader Version:** leave the newest version. Any version from 0.19.5 up works.
+2. **Minecraft Version:** choose **26.4**. Leave **Show snapshots** off.
+3. **Loader Version:** leave the newest version. Any version from 0.20.1 up works.
 4. **Launcher Location:** leave the default, unless you moved your `.minecraft` folder.
 5. Keep **Create profile** checked.
 6. Click **Install**.
@@ -74,10 +74,10 @@ On Windows, the installer may ask which Minecraft Launcher you use: **Microsoft 
 ### Start Fabric once
 
 1. Open the Minecraft Launcher.
-2. In the version dropdown at the bottom left, choose **fabric-loader-26.3**.
+2. In the version dropdown at the bottom left, choose **fabric-loader-26.4**.
 3. Click **Play** and wait until the title screen appears. Then quit the game.
 
-This first start downloads Minecraft 26.3 and creates the folders you need next.
+This first start downloads Minecraft 26.4 and creates the folders you need next.
 
 ### Open the mods folder
 
@@ -121,7 +121,7 @@ Don't unzip them. If an older LeiCraftClient jar is already there, delete it, so
 
 ### Start the game
 
-Open the Minecraft Launcher, choose **fabric-loader-26.3** again and click **Play**. Look for the **LeiCraftClient** button on the title screen, below the Realms button. If you see it, LeiCraftClient is installed.
+Open the Minecraft Launcher, choose **fabric-loader-26.4** again and click **Play**. Look for the **LeiCraftClient** button on the title screen, below the Realms button. If you see it, LeiCraftClient is installed.
 ::
 
 ## Next: link your account
@@ -130,8 +130,8 @@ You can already see other players' capes and cosmetics. To wear your own, link y
 
 ## Troubleshooting
 
-- **The game stops with an error about missing or incompatible mods.** Fabric Loader names the mod that is missing. Most often it is **Fabric Language Kotlin** or **Fabric API**. Download the version for 26.3 and put it into the `mods` folder.
-- **There is no LeiCraftClient button.** Check that you started the **fabric-loader-26.3** profile and not the normal release. Check that the LeiCraftClient jar is in the right `mods` folder.
+- **The game stops with an error about missing or incompatible mods.** Fabric Loader names the mod that is missing. Most often it is **Fabric Language Kotlin** or **Fabric API**. Download the version for 26.4 and put it into the `mods` folder.
+- **There is no LeiCraftClient button.** Check that you started the **fabric-loader-26.4** profile and not the normal release. Check that the LeiCraftClient jar is in the right `mods` folder.
 - **The profile doesn't show up in the launcher.** Close the launcher, run the installer again and keep **Create profile** checked.
 
 More help: [Troubleshooting](/docs/using/troubleshooting).

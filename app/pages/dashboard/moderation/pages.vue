@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TableColumn } from "@nuxt/ui";
 import { watchDebounced } from "@vueuse/core";
+import { useUserInfoStore } from "~/composables/stores/useUserStore";
 import type { CategoryID, ModerationPage } from "~/utils/types";
 
 definePageMeta({
@@ -15,6 +16,10 @@ useSeoMeta({
 const route = useRoute();
 const toast = useToast();
 const { imageAssetURL } = useMinecraftAssets();
+
+// Admins manage any page in the studio from here ("My pages" lists only their own).
+const user = await useUserInfoStore().use();
+const isAdmin = computed(() => user.value?.role === "admin");
 
 const filters = reactive<{
 	needsReview: boolean;
@@ -302,7 +307,19 @@ async function onReason(reason: string) {
 				</template>
 
 				<template #actions-cell="{ row }">
-					<UButton size="sm" color="neutral" variant="ghost" icon="i-lucide-chevron-right" aria-label="Open" @click="openPage(row.original.id)" />
+					<div class="flex justify-end gap-1">
+						<UButton
+							v-if="isAdmin"
+							size="sm"
+							color="neutral"
+							variant="ghost"
+							icon="i-lucide-palette"
+							:to="`/dashboard/studio/${row.original.id}`"
+							aria-label="Manage in the studio"
+							title="Manage in the studio"
+						/>
+						<UButton size="sm" color="neutral" variant="ghost" icon="i-lucide-chevron-right" aria-label="Open" @click="openPage(row.original.id)" />
+					</div>
 				</template>
 			</DashboardDataTable>
 		</template>
@@ -443,10 +460,21 @@ async function onReason(reason: string) {
 		<template #footer>
 			<div v-if="selected" class="flex w-full justify-between gap-2">
 				<UButton color="neutral" variant="ghost" @click="showDetail = false">Close</UButton>
-				<UButton v-if="selected.status === 'hidden'" icon="i-lucide-eye" :loading="acting" @click="unhide">Unhide page</UButton>
-				<UButton v-else color="error" variant="soft" icon="i-lucide-eye-off" :disabled="acting" @click="reasonAction = 'hide'">
-					Hide page
-				</UButton>
+				<div class="flex gap-2">
+					<UButton
+						v-if="isAdmin"
+						color="neutral"
+						variant="outline"
+						icon="i-lucide-palette"
+						:to="`/dashboard/studio/${selected.id}`"
+					>
+						Manage
+					</UButton>
+					<UButton v-if="selected.status === 'hidden'" icon="i-lucide-eye" :loading="acting" @click="unhide">Unhide page</UButton>
+					<UButton v-else color="error" variant="soft" icon="i-lucide-eye-off" :disabled="acting" @click="reasonAction = 'hide'">
+						Hide page
+					</UButton>
+				</div>
 			</div>
 		</template>
 	</USlideover>

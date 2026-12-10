@@ -1,6 +1,9 @@
 import type {
 	GetAccountApikeysResponses,
+	GetAccountFollowsFeedResponses,
+	GetAccountFollowsResponses,
 	GetAccountInventoryResponses,
+	GetAccountLikesResponses,
 	GetAccountMinecraftByUuidLoadoutResponses,
 	GetAccountMinecraftResponses,
 	GetAccountResponses,
@@ -16,6 +19,7 @@ import type {
 	GetCatalogPagesByPageIdResponses,
 	GetCatalogPagesResponses,
 	GetCatalogProductsByProductIdResponses,
+	GetCatalogProductsData,
 	GetCatalogProductsResponses,
 	GetModerationPagesResponses,
 	GetModerationProductsResponses,
@@ -55,6 +59,14 @@ export type Product = GetCatalogProductsResponses["200"]["data"][number];
 export type ProductDetail = GetCatalogProductsByProductIdResponses["200"]["data"];
 export type Variant = Product["variants"][number];
 export type AssetRef = NonNullable<Product["texture"]>;
+export type ProductOrder = NonNullable<NonNullable<GetCatalogProductsData["query"]>["order"]>;
+export type PreviewCamera = NonNullable<ManagedProduct["preview_camera"]>;
+
+// Likes & follows
+export type LikedItem = GetAccountLikesResponses["200"]["data"][number];
+export type FollowedPage = GetAccountFollowsResponses["200"]["data"][number];
+export type FeedItem = GetAccountFollowsFeedResponses["200"]["data"][number];
+export type PageRef = FeedItem["page"];
 
 // Account & players
 export type MinecraftAccount = GetAccountMinecraftResponses["200"]["data"][number];

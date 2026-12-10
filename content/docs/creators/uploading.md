@@ -53,15 +53,27 @@ In the **Details** card:
 
 - **Name** and **Description**.
 - **Availability**: community items are always **Free** ("Community items are free for everyone.").
-- **Listed**: unlisted items are only reachable by link.
+- **Listed**: unlisted items are only reachable by link. They don't count toward your page: it shows up in the community list only once it has an approved, listed item.
 - **Collection**: optional, see [Collections](#group-items-in-collections).
 - **Sort order**: lower numbers come first.
-- **Shop image**: optional tile image for the shop. Without it, the shop shows the texture.
+- **Shop image**: the tile image in the shop. For capes it's optional — without it, the shop shows the texture. For cosmetics, upload a PNG or shoot one with the **Shop image** card (see below).
 
 ### Upload the files
 
 - **Cape:** upload your PNG under **Cape texture**.
 - **Cosmetic:** in the **Variants** card, click **Add variant**. Choose what it **Fits**, upload the **Model** (`.cfg`) and the **Texture** (PNG), then click **Add variant**. Add more variants if needed, see [Skin-model variants](/docs/creators/variants).
+
+### Shoot the shop image (cosmetics)
+
+Once a cosmetic has a variant, the **Shop image** card shows it on a see-through mannequin:
+
+1. Pick an **Angle** (Front, Front ¾, Side, Back ¾, Back, Above) or drag the view to turn it.
+2. Pick a **Framing** (Whole body, Upper body, Head) or fine-tune **Zoom** and **Height**.
+3. Use the **Mannequin** slider to make the body more or less visible. At 0% only the cosmetic is shown.
+4. Click **Capture shop image**. The image (512×512, transparent background) replaces the shop image in **Details**.
+5. Click **Save**.
+
+The angle is saved with the item. If you change a variant later, open the card and click **Capture shop image** again — **Saved angle** brings back the angle of the current image. On a community page, a new shop image is checked by a moderator like any other change.
 
 ### Save
 

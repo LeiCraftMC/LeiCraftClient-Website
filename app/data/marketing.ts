@@ -12,7 +12,7 @@ export interface MarketingItem {
 }
 
 /** Minecraft version the current mod targets (also in the docs and on the download page). */
-export const MINECRAFT_VERSION = "26.3";
+export const MINECRAFT_VERSION = "26.4";
 
 export const DISCORD_URL = "https://discord.com/invite/3cdazADhtv";
 export const SOURCE_URL = "https://git.leicraftmc.de/LeiCraftMC/LeiCraftClient";
@@ -28,7 +28,7 @@ export interface CompatibilityEntry {
 	to: string;
 }
 
-/** Where LeiCraftClient runs — a Fabric mod, so anywhere Fabric mods for 26.3 can be added. */
+/** Where LeiCraftClient runs — a Fabric mod, so anywhere Fabric mods for MINECRAFT_VERSION can be added. */
 export const compatibility: CompatibilityEntry[] = [
 	{
 		name: "Fabric",
@@ -266,6 +266,6 @@ export const homeFaq = [
 	},
 	{
 		label: "Which Minecraft versions are supported?",
-		content: `Minecraft Java Edition ${MINECRAFT_VERSION} with Fabric Loader 0.19.5 or newer. Bedrock Edition is not supported.`,
+		content: `Minecraft Java Edition ${MINECRAFT_VERSION} with Fabric Loader 0.20.1 or newer. Bedrock Edition is not supported.`,
 	},
 ];

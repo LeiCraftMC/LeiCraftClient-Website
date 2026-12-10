@@ -1,15 +1,15 @@
 ---
 title: Other launchers
-description: Install LeiCraftClient with ATLauncher, or with any other launcher that can create a Fabric 26.3 instance.
+description: Install LeiCraftClient with ATLauncher, or with any other launcher that can create a Fabric 26.4 instance.
 ---
 
-LeiCraftClient works with every launcher that can start Minecraft 26.3 with Fabric and has a `mods` folder. This page covers ATLauncher step by step, and then the general recipe for any other launcher.
+LeiCraftClient works with every launcher that can start Minecraft 26.4 with Fabric and has a `mods` folder. This page covers ATLauncher step by step, and then the general recipe for any other launcher.
 
 ## What you need
 
-- A launcher that can create a **Fabric** instance for **Minecraft 26.3**.
+- A launcher that can create a **Fabric** instance for **Minecraft 26.4**.
 - The **LeiCraftClient** jar from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient).
-- **Fabric API** for 26.3 from [Modrinth](https://modrinth.com/mod/fabric-api).
+- **Fabric API** for 26.4 from [Modrinth](https://modrinth.com/mod/fabric-api).
 - **Fabric Language Kotlin** 1.14.2 or newer from [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
 
 ## ATLauncher
@@ -19,9 +19,9 @@ LeiCraftClient works with every launcher that can start Minecraft 26.3 with Fabr
 
 1. Open the **Create Pack** tab.
 2. **Instance Name**: anything you like.
-3. **Minecraft Version**: **26.3**.
+3. **Minecraft Version**: **26.4**.
 4. **Loader**: **Fabric**.
-5. **Loader Version**: the newest one is fine (0.19.5 or newer).
+5. **Loader Version**: the newest one is fine (0.20.1 or newer).
 6. Click **Create Instance**.
 
 ### Add the mods from Modrinth
@@ -46,9 +46,9 @@ Start the instance. Look for the **LeiCraftClient** button on the title screen, 
 Launcher menus differ, but the recipe is always the same:
 
 ::steps{level="3"}
-### Create a Fabric 26.3 instance
+### Create a Fabric 26.4 instance
 
-Create a new instance or profile with Minecraft **26.3** and **Fabric Loader 0.19.5 or newer**. If your launcher can't create Fabric instances, use the [Fabric installer](/docs/install/fabric) with the official Minecraft Launcher, or one of the launchers from the [quick start](/docs/getting-started/quick-start) instead.
+Create a new instance or profile with Minecraft **26.4** and **Fabric Loader 0.20.1 or newer**. If your launcher can't create Fabric instances, use the [Fabric installer](/docs/install/fabric) with the official Minecraft Launcher, or one of the launchers from the [quick start](/docs/getting-started/quick-start) instead.
 
 ### Find the mods folder
 
@@ -58,7 +58,7 @@ Open the instance's folder. Most launchers have a button like "Open folder" for 
 
 Copy the LeiCraftClient jar, Fabric API and Fabric Language Kotlin into the `mods` folder. Don't unzip them.
 
-If your launcher has its own mod browser, you can use it for Fabric API and Fabric Language Kotlin. Make sure it gives you the versions for 26.3 and Fabric.
+If your launcher has its own mod browser, you can use it for Fabric API and Fabric Language Kotlin. Make sure it gives you the versions for 26.4 and Fabric.
 
 ### Start the game
 
@@ -75,7 +75,7 @@ You can already see other players' capes and cosmetics. To wear your own, link y
 
 ## Troubleshooting
 
-- **The game stops with an error about missing or incompatible mods.** The error names the missing mod. Most often it is **Fabric Language Kotlin** or **Fabric API**. Add the version for 26.3 to the `mods` folder.
-- **There is no LeiCraftClient button.** Check that the instance runs **Fabric** on **26.3**, and that the jar is in this instance's `mods` folder, not in another one.
+- **The game stops with an error about missing or incompatible mods.** The error names the missing mod. Most often it is **Fabric Language Kotlin** or **Fabric API**. Add the version for 26.4 to the `mods` folder.
+- **There is no LeiCraftClient button.** Check that the instance runs **Fabric** on **26.4**, and that the jar is in this instance's `mods` folder, not in another one.
 
 More help: [Troubleshooting](/docs/using/troubleshooting).

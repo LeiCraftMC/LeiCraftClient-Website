@@ -1,6 +1,6 @@
 ---
 title: Install with the Modrinth App
-description: Create a Fabric 26.3 instance in the Modrinth App and add LeiCraftClient together with its dependencies.
+description: Create a Fabric 26.4 instance in the Modrinth App and add LeiCraftClient together with its dependencies.
 ---
 
 The Modrinth App manages instances and mods for you. LeiCraftClient is on Modrinth, so the app can install it and offer its dependencies in one go.
@@ -18,13 +18,13 @@ The Modrinth App manages instances and mods for you. LeiCraftClient is on Modrin
 1. Click **Create new instance** in the sidebar. On the **Library** page you can also click **New instance**.
 2. A **Create instance** window opens. Choose **Custom setup**.
 
-### Set up Fabric for 26.3
+### Set up Fabric for 26.4
 
 Fill in the fields:
 
-- **Name**: anything you like, for example `LeiCraft 26.3`.
+- **Name**: anything you like, for example `LeiCraft 26.4`.
 - **Loader**: **Fabric**.
-- Game version: **26.3**.
+- Game version: **26.4**.
 - **Loader version**: **Stable**.
 
 Then click **Create instance**. The app downloads Minecraft and Fabric in the background.
@@ -71,7 +71,7 @@ You can already see other players' capes and cosmetics. To wear your own, link y
 ## Troubleshooting
 
 - **The game stops with an error about missing or incompatible mods.** The error names the missing mod. Most often it is **Fabric Language Kotlin** or **Fabric API**. Add it on the **Content** tab with **Browse content**.
-- **LeiCraftClient doesn't show up in the search.** Check that the instance uses **Fabric** (or Quilt) and game version **26.3**. You can also open the mod page directly: https://modrinth.com/mod/leicraftclient.
+- **LeiCraftClient doesn't show up in the search.** Check that the instance uses **Fabric** (or Quilt) and game version **26.4**. You can also open the mod page directly: https://modrinth.com/mod/leicraftclient.
 - **The jar from the website shows a warning.** That is normal for files that don't come from Modrinth. Only install jars you downloaded from the [download page](/download).
 
 More help: [Troubleshooting](/docs/using/troubleshooting).

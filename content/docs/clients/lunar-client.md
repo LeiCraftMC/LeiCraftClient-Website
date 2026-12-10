@@ -1,9 +1,9 @@
 ---
 title: Lunar Client
-description: Run LeiCraftClient inside Lunar Client by adding it to a Fabric profile for Minecraft 26.3.
+description: Run LeiCraftClient inside Lunar Client by adding it to a Fabric profile for Minecraft 26.4.
 ---
 
-Lunar Client can load your own Fabric mods on **Fabric profiles** (Minecraft 1.16.5 and newer), and it has supported Minecraft 26.3 since the day it came out. So you can keep Lunar and add LeiCraftClient to a Fabric profile.
+Lunar Client can load your own Fabric mods on **Fabric profiles** (Minecraft 1.16.5 and newer), and it supported Minecraft 26.3 from the day it came out. Minecraft 26.4 came out on 8 December 2026, and at the time of writing we couldn't confirm yet that Lunar offers it. Check the version list: once 26.4 is there, you can keep Lunar and add LeiCraftClient to a Fabric profile.
 
 ::tip
 Coming from **Badlion Client**? Badlion now launches from the Lunar launcher and has no way to add your own mods. Follow this page.
@@ -12,12 +12,12 @@ Coming from **Badlion Client**? Badlion now launches from the Lunar launcher and
 ## What you need
 
 - The **Lunar Client** launcher (https://www.lunarclient.com), signed in with your Microsoft account.
-- **LeiCraftClient** for 26.3 — from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient).
-- **Fabric Language Kotlin** 1.14.2 or newer, for 26.3 — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin). Lunar doesn't say it includes this one, so add it yourself.
+- **LeiCraftClient** for 26.4 — from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient).
+- **Fabric Language Kotlin** 1.14.2 or newer, for 26.4 — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin). Lunar doesn't say it includes this one, so add it yourself.
 - **Fabric API** — Lunar's Fabric add-on already includes it. Only add it yourself ([Modrinth](https://modrinth.com/mod/fabric-api)) if Lunar reports that it's missing.
 
 ::note
-LeiCraftClient needs **Fabric Loader 0.19.5 or newer**. Lunar installs its own loader, and at the time of writing we haven't confirmed which version Lunar uses on 26.3. If the game tells you the loader is too old, that's on Lunar's side — use another launcher such as the [Modrinth App](/docs/install/modrinth-app) until Lunar updates.
+LeiCraftClient needs **Fabric Loader 0.20.1 or newer**. Lunar installs its own loader, and at the time of writing we haven't confirmed which version Lunar uses on 26.4. If the game tells you the loader is too old, that's on Lunar's side — use another launcher such as the [Modrinth App](/docs/install/modrinth-app) until Lunar updates.
 ::
 
 ## Install
@@ -25,13 +25,13 @@ LeiCraftClient needs **Fabric Loader 0.19.5 or newer**. Lunar installs its own l
 ::steps{level="3"}
 ### Download the jars
 
-Download **LeiCraftClient** and **Fabric Language Kotlin** for Minecraft 26.3 (Fabric). Keep the `.jar` files somewhere easy to find, like your Downloads folder.
+Download **LeiCraftClient** and **Fabric Language Kotlin** for Minecraft 26.4 (Fabric). Keep the `.jar` files somewhere easy to find, like your Downloads folder.
 
 ### Create a Fabric profile
 
 In the Lunar launcher, click **Create Profile** and choose **Wizard**. Give the profile a name, for example "LeiCraft".
 
-Under **Select Game Version**, pick **26.3**, then choose **Fabric (Recommended)**. There's also a **Lunar Client** / **Vanilla** toggle — pick **Lunar Client** if you want Lunar's own features in this profile.
+Under **Select Game Version**, pick **26.4**, then choose **Fabric (Recommended)**. There's also a **Lunar Client** / **Vanilla** toggle — pick **Lunar Client** if you want Lunar's own features in this profile.
 
 Click **Create Profile**.
 

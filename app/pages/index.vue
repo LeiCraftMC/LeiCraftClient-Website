@@ -252,7 +252,7 @@ const creatorPoints = [
 					<UButton to="/shop" variant="ghost" trailing-icon="i-lucide-arrow-right">See all</UButton>
 				</div>
 				<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-					<CatalogProductCard v-for="product in latest" :key="product.id" :product="product" />
+					<CatalogProductCard v-for="product in latest" :key="product.id" :product="product" likes />
 				</div>
 			</UContainer>
 		</section>

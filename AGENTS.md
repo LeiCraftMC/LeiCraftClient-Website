@@ -57,7 +57,8 @@ https://github.com/LeiCraftMC/Style-Guides.
 - Docs: markdown in `content/docs/`, sidebar in `app/data/docs.ts`, rendered by `useDocsPage`
   (MDC, not @nuxt/content — see README). Keep `tests/docs.test.ts` green. Only write facts you
   verified (UI labels from the source, versions from the mod); the docs state the Minecraft version
-  (26.3) — update them, `MINECRAFT_VERSION` in `app/data/marketing.ts` and the download page together.
+  (26.4) and the Fabric Loader floor (0.20.1) — update them together with `MINECRAFT_VERSION` in
+  `app/data/marketing.ts` (the download page reads it), and ship that with the mod release for it.
 - Marketing copy lives in `app/data/marketing.ts`; its compatibility statuses mirror
   `content/docs/clients/overview.md`.
 - Dashboard pages put actions and filters in the body (DataTable `#header-right`, a row at the top

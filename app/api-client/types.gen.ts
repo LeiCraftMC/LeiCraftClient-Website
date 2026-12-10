@@ -361,6 +361,14 @@ export type GetAccountWardrobeResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             };
@@ -1083,6 +1091,14 @@ export type GetAccountMinecraftByUuidLoadoutResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             } | null;
@@ -1125,6 +1141,14 @@ export type GetAccountMinecraftByUuidLoadoutResponses = {
                         sort_order: number;
                     }>;
                     sort_order: number;
+                    /**
+                     * Users who liked it
+                     */
+                    like_count: number;
+                    /**
+                     * Minecraft accounts wearing it (recounted every few minutes)
+                     */
+                    use_count: number;
                     published_at: number | null;
                     created_at: number;
                 };
@@ -1239,6 +1263,14 @@ export type PutAccountMinecraftByUuidLoadoutResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             } | null;
@@ -1281,6 +1313,14 @@ export type PutAccountMinecraftByUuidLoadoutResponses = {
                         sort_order: number;
                     }>;
                     sort_order: number;
+                    /**
+                     * Users who liked it
+                     */
+                    like_count: number;
+                    /**
+                     * Minecraft accounts wearing it (recounted every few minutes)
+                     */
+                    use_count: number;
                     published_at: number | null;
                     created_at: number;
                 };
@@ -1349,6 +1389,14 @@ export type GetAccountInventoryResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             };
@@ -1452,6 +1500,14 @@ export type PostAccountInventoryRedeemResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             }>;
@@ -1464,6 +1520,530 @@ export type PostAccountInventoryRedeemResponses = {
 };
 
 export type PostAccountInventoryRedeemResponse = PostAccountInventoryRedeemResponses[keyof PostAccountInventoryRedeemResponses];
+
+export type GetAccountLikesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        limit?: number;
+        offset?: number;
+    };
+    url: '/account/likes';
+};
+
+export type GetAccountLikesErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+};
+
+export type GetAccountLikesError = GetAccountLikesErrors[keyof GetAccountLikesErrors];
+
+export type GetAccountLikesResponses = {
+    /**
+     * Liked products retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Liked products retrieved successfully';
+        data: Array<{
+            product: {
+                id: number;
+                page_id: number;
+                collection_id: number | null;
+                type: 'cape' | 'cosmetic';
+                name: string;
+                description: string;
+                availability: 'free' | 'exclusive';
+                listed: boolean;
+                /**
+                 * Cape texture (capes only)
+                 */
+                texture: {
+                    id: string;
+                    url: string;
+                } | null;
+                preview: {
+                    id: string;
+                    url: string;
+                } | null;
+                /**
+                 * Cosmetic variants (cosmetics only)
+                 */
+                variants: Array<{
+                    id: number;
+                    name: string;
+                    skin_model: 'any' | 'wide' | 'slim';
+                    model: {
+                        id: string;
+                        url: string;
+                    };
+                    texture: {
+                        id: string;
+                        url: string;
+                    };
+                    sort_order: number;
+                }>;
+                sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
+                published_at: number | null;
+                created_at: number;
+            };
+            page: {
+                id: number;
+                category: 'official' | 'partner' | 'community';
+                slug: string;
+                name: string;
+            };
+            liked_at: number;
+        }>;
+    };
+};
+
+export type GetAccountLikesResponse = GetAccountLikesResponses[keyof GetAccountLikesResponses];
+
+export type GetAccountLikesIdsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/account/likes/ids';
+};
+
+export type GetAccountLikesIdsResponses = {
+    /**
+     * Liked product ids retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Liked product ids retrieved successfully';
+        /**
+         * Ids of every product the user liked (also ones that are no longer public)
+         */
+        data: Array<number>;
+    };
+};
+
+export type GetAccountLikesIdsResponse = GetAccountLikesIdsResponses[keyof GetAccountLikesIdsResponses];
+
+export type DeleteAccountLikesByProductIdData = {
+    body?: never;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/account/likes/{productId}';
+};
+
+export type DeleteAccountLikesByProductIdErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+    /**
+     * Too many likes. Try again later.
+     */
+    429: {
+        success: false;
+        code: 429;
+        message: 'Too many likes. Try again later.';
+    };
+};
+
+export type DeleteAccountLikesByProductIdError = DeleteAccountLikesByProductIdErrors[keyof DeleteAccountLikesByProductIdErrors];
+
+export type DeleteAccountLikesByProductIdResponses = {
+    /**
+     * Like removed
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Like removed';
+        data: {
+            product_id: number;
+            liked: boolean;
+            /**
+             * Likes of the product now; null when it isn't public
+             */
+            like_count: number | null;
+        };
+    };
+};
+
+export type DeleteAccountLikesByProductIdResponse = DeleteAccountLikesByProductIdResponses[keyof DeleteAccountLikesByProductIdResponses];
+
+export type PutAccountLikesByProductIdData = {
+    body?: never;
+    path: {
+        productId: number;
+    };
+    query?: never;
+    url: '/account/likes/{productId}';
+};
+
+export type PutAccountLikesByProductIdErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+    /**
+     * Product not found
+     */
+    404: {
+        success: false;
+        code: 404;
+        message: 'Product not found';
+    };
+    /**
+     * Too many likes. Try again later.
+     */
+    429: {
+        success: false;
+        code: 429;
+        message: 'Too many likes. Try again later.';
+    };
+};
+
+export type PutAccountLikesByProductIdError = PutAccountLikesByProductIdErrors[keyof PutAccountLikesByProductIdErrors];
+
+export type PutAccountLikesByProductIdResponses = {
+    /**
+     * Product liked
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Product liked';
+        data: {
+            product_id: number;
+            liked: boolean;
+            /**
+             * Likes of the product now; null when it isn't public
+             */
+            like_count: number | null;
+        };
+    };
+};
+
+export type PutAccountLikesByProductIdResponse = PutAccountLikesByProductIdResponses[keyof PutAccountLikesByProductIdResponses];
+
+export type GetAccountFollowsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        limit?: number;
+        offset?: number;
+    };
+    url: '/account/follows';
+};
+
+export type GetAccountFollowsErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+};
+
+export type GetAccountFollowsError = GetAccountFollowsErrors[keyof GetAccountFollowsErrors];
+
+export type GetAccountFollowsResponses = {
+    /**
+     * Followed pages retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Followed pages retrieved successfully';
+        data: Array<{
+            page: {
+                id: number;
+                category: 'official' | 'partner' | 'community';
+                slug: string;
+                name: string;
+                description: string;
+                icon: {
+                    id: string;
+                    url: string;
+                } | null;
+                banner: {
+                    id: string;
+                    url: string;
+                } | null;
+                sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
+                created_at: number;
+            };
+            followed_at: number;
+        }>;
+    };
+};
+
+export type GetAccountFollowsResponse = GetAccountFollowsResponses[keyof GetAccountFollowsResponses];
+
+export type GetAccountFollowsIdsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/account/follows/ids';
+};
+
+export type GetAccountFollowsIdsResponses = {
+    /**
+     * Followed page ids retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Followed page ids retrieved successfully';
+        /**
+         * Ids of every page the user follows (also ones that are no longer public)
+         */
+        data: Array<number>;
+    };
+};
+
+export type GetAccountFollowsIdsResponse = GetAccountFollowsIdsResponses[keyof GetAccountFollowsIdsResponses];
+
+export type GetAccountFollowsFeedData = {
+    body?: never;
+    path?: never;
+    query?: {
+        type?: 'cape' | 'cosmetic';
+        limit?: number;
+        offset?: number;
+    };
+    url: '/account/follows/feed';
+};
+
+export type GetAccountFollowsFeedErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+};
+
+export type GetAccountFollowsFeedError = GetAccountFollowsFeedErrors[keyof GetAccountFollowsFeedErrors];
+
+export type GetAccountFollowsFeedResponses = {
+    /**
+     * Feed retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Feed retrieved successfully';
+        data: Array<{
+            product: {
+                id: number;
+                page_id: number;
+                collection_id: number | null;
+                type: 'cape' | 'cosmetic';
+                name: string;
+                description: string;
+                availability: 'free' | 'exclusive';
+                listed: boolean;
+                /**
+                 * Cape texture (capes only)
+                 */
+                texture: {
+                    id: string;
+                    url: string;
+                } | null;
+                preview: {
+                    id: string;
+                    url: string;
+                } | null;
+                /**
+                 * Cosmetic variants (cosmetics only)
+                 */
+                variants: Array<{
+                    id: number;
+                    name: string;
+                    skin_model: 'any' | 'wide' | 'slim';
+                    model: {
+                        id: string;
+                        url: string;
+                    };
+                    texture: {
+                        id: string;
+                        url: string;
+                    };
+                    sort_order: number;
+                }>;
+                sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
+                published_at: number | null;
+                created_at: number;
+            };
+            page: {
+                id: number;
+                category: 'official' | 'partner' | 'community';
+                slug: string;
+                name: string;
+            };
+        }>;
+    };
+};
+
+export type GetAccountFollowsFeedResponse = GetAccountFollowsFeedResponses[keyof GetAccountFollowsFeedResponses];
+
+export type DeleteAccountFollowsByPageIdData = {
+    body?: never;
+    path: {
+        pageId: number;
+    };
+    query?: never;
+    url: '/account/follows/{pageId}';
+};
+
+export type DeleteAccountFollowsByPageIdErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+    /**
+     * Too many follows. Try again later.
+     */
+    429: {
+        success: false;
+        code: 429;
+        message: 'Too many follows. Try again later.';
+    };
+};
+
+export type DeleteAccountFollowsByPageIdError = DeleteAccountFollowsByPageIdErrors[keyof DeleteAccountFollowsByPageIdErrors];
+
+export type DeleteAccountFollowsByPageIdResponses = {
+    /**
+     * Page unfollowed
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Page unfollowed';
+        data: {
+            page_id: number;
+            following: boolean;
+            /**
+             * Followers of the page now; null when it isn't public
+             */
+            follower_count: number | null;
+        };
+    };
+};
+
+export type DeleteAccountFollowsByPageIdResponse = DeleteAccountFollowsByPageIdResponses[keyof DeleteAccountFollowsByPageIdResponses];
+
+export type PutAccountFollowsByPageIdData = {
+    body?: never;
+    path: {
+        pageId: number;
+    };
+    query?: never;
+    url: '/account/follows/{pageId}';
+};
+
+export type PutAccountFollowsByPageIdErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+    /**
+     * Page not found
+     */
+    404: {
+        success: false;
+        code: 404;
+        message: 'Page not found';
+    };
+    /**
+     * The official page can't be followed
+     */
+    409: {
+        success: false;
+        code: 409;
+        message: 'The official page can\'t be followed';
+    };
+    /**
+     * Too many follows. Try again later.
+     */
+    429: {
+        success: false;
+        code: 429;
+        message: 'Too many follows. Try again later.';
+    };
+};
+
+export type PutAccountFollowsByPageIdError = PutAccountFollowsByPageIdErrors[keyof PutAccountFollowsByPageIdErrors];
+
+export type PutAccountFollowsByPageIdResponses = {
+    /**
+     * Page followed
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Page followed';
+        data: {
+            page_id: number;
+            following: boolean;
+            /**
+             * Followers of the page now; null when it isn't public
+             */
+            follower_count: number | null;
+        };
+    };
+};
+
+export type PutAccountFollowsByPageIdResponse = PutAccountFollowsByPageIdResponses[keyof PutAccountFollowsByPageIdResponses];
 
 export type PostClientAuthChallengeData = {
     body?: never;
@@ -1915,6 +2495,14 @@ export type GetClientWardrobeResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             };
@@ -2009,6 +2597,14 @@ export type GetClientLoadoutResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             } | null;
@@ -2051,6 +2647,14 @@ export type GetClientLoadoutResponses = {
                         sort_order: number;
                     }>;
                     sort_order: number;
+                    /**
+                     * Users who liked it
+                     */
+                    like_count: number;
+                    /**
+                     * Minecraft accounts wearing it (recounted every few minutes)
+                     */
+                    use_count: number;
                     published_at: number | null;
                     created_at: number;
                 };
@@ -2160,6 +2764,14 @@ export type PutClientLoadoutResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             } | null;
@@ -2202,6 +2814,14 @@ export type PutClientLoadoutResponses = {
                         sort_order: number;
                     }>;
                     sort_order: number;
+                    /**
+                     * Users who liked it
+                     */
+                    like_count: number;
+                    /**
+                     * Minecraft accounts wearing it (recounted every few minutes)
+                     */
+                    use_count: number;
                     published_at: number | null;
                     created_at: number;
                 };
@@ -2543,6 +3163,10 @@ export type GetReleasesData = {
         order?: 'newest' | 'oldest';
         limit?: number;
         offset?: number;
+        /**
+         * Only releases built for this Minecraft version — the mod's update check sends its own
+         */
+        minecraft_version?: string;
     };
     url: '/releases';
 };
@@ -2598,6 +3222,10 @@ export type GetReleasesResponses = {
              * Website page of this release
              */
             page_url: string;
+            /**
+             * The Minecraft version the jar is built for (from the tag's gradle.properties); null until read
+             */
+            minecraft_version: string | null;
         }>;
     };
 };
@@ -2607,7 +3235,12 @@ export type GetReleasesResponse = GetReleasesResponses[keyof GetReleasesResponse
 export type GetReleasesLatestData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Only releases built for this Minecraft version — the mod's update check sends its own
+         */
+        minecraft_version?: string;
+    };
     url: '/releases/latest';
 };
 
@@ -2670,6 +3303,10 @@ export type GetReleasesLatestResponses = {
              * Website page of this release
              */
             page_url: string;
+            /**
+             * The Minecraft version the jar is built for (from the tag's gradle.properties); null until read
+             */
+            minecraft_version: string | null;
         };
     };
 };
@@ -2747,6 +3384,10 @@ export type GetReleasesByVersionResponses = {
              * Website page of this release
              */
             page_url: string;
+            /**
+             * The Minecraft version the jar is built for (from the tag's gradle.properties); null until read
+             */
+            minecraft_version: string | null;
         };
     };
 };
@@ -2789,6 +3430,10 @@ export type GetCatalogPagesData = {
     query?: {
         category?: 'official' | 'partner' | 'community';
         search?: string;
+        /**
+         * `featured` = the admins' order, then most followed
+         */
+        order?: 'featured' | 'followers' | 'newest' | 'name';
         limit?: number;
         offset?: number;
     };
@@ -2831,6 +3476,10 @@ export type GetCatalogPagesResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             /**
              * Number of public, listed products
@@ -2896,6 +3545,10 @@ export type GetCatalogPagesBySlugByCategoryBySlugResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             /**
              * Number of public, listed products
@@ -2968,6 +3621,10 @@ export type GetCatalogPagesByPageIdResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             /**
              * Number of public, listed products
@@ -3109,6 +3766,10 @@ export type GetCatalogCollectionsByCollectionIdResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
             };
             products: Array<{
@@ -3149,6 +3810,14 @@ export type GetCatalogCollectionsByCollectionIdResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
             }>;
@@ -3169,9 +3838,9 @@ export type GetCatalogProductsData = {
         availability?: 'free' | 'exclusive';
         search?: string;
         /**
-         * `featured` = the page's own order, newest first
+         * `featured` = recommendation score (inside one page or collection: the members' order first); `trending` = engagement of the last days; `likes` = most liked; `uses` = most worn
          */
-        order?: 'featured' | 'newest' | 'oldest' | 'name';
+        order?: 'featured' | 'trending' | 'likes' | 'uses' | 'newest' | 'oldest' | 'name';
         limit?: number;
         offset?: number;
     };
@@ -3237,6 +3906,14 @@ export type GetCatalogProductsResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
         }>;
@@ -3244,6 +3921,91 @@ export type GetCatalogProductsResponses = {
 };
 
 export type GetCatalogProductsResponse = GetCatalogProductsResponses[keyof GetCatalogProductsResponses];
+
+export type GetCatalogRecommendationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        type?: 'cape' | 'cosmetic';
+        limit?: number;
+    };
+    url: '/catalog/recommendations';
+};
+
+export type GetCatalogRecommendationsErrors = {
+    /**
+     * Bad Request: Syntax or validation error in request
+     */
+    400: {
+        success: false;
+        code: 400;
+        message: 'Bad Request: Syntax or validation error in request';
+    };
+};
+
+export type GetCatalogRecommendationsError = GetCatalogRecommendationsErrors[keyof GetCatalogRecommendationsErrors];
+
+export type GetCatalogRecommendationsResponses = {
+    /**
+     * Recommendations retrieved successfully
+     */
+    200: {
+        success: true;
+        code: 200;
+        message: 'Recommendations retrieved successfully';
+        data: Array<{
+            id: number;
+            page_id: number;
+            collection_id: number | null;
+            type: 'cape' | 'cosmetic';
+            name: string;
+            description: string;
+            availability: 'free' | 'exclusive';
+            listed: boolean;
+            /**
+             * Cape texture (capes only)
+             */
+            texture: {
+                id: string;
+                url: string;
+            } | null;
+            preview: {
+                id: string;
+                url: string;
+            } | null;
+            /**
+             * Cosmetic variants (cosmetics only)
+             */
+            variants: Array<{
+                id: number;
+                name: string;
+                skin_model: 'any' | 'wide' | 'slim';
+                model: {
+                    id: string;
+                    url: string;
+                };
+                texture: {
+                    id: string;
+                    url: string;
+                };
+                sort_order: number;
+            }>;
+            sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
+            published_at: number | null;
+            created_at: number;
+        }>;
+    };
+};
+
+export type GetCatalogRecommendationsResponse = GetCatalogRecommendationsResponses[keyof GetCatalogRecommendationsResponses];
 
 export type GetCatalogProductsByProductIdData = {
     body?: never;
@@ -3321,6 +4083,14 @@ export type GetCatalogProductsByProductIdResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             page: {
@@ -3338,6 +4108,10 @@ export type GetCatalogProductsByProductIdResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
             };
             collection: {
@@ -3563,6 +4337,10 @@ export type GetStudioPagesResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             /**
@@ -3684,6 +4462,10 @@ export type PostStudioPagesResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             /**
@@ -3828,6 +4610,10 @@ export type GetStudioPagesByPageIdResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             /**
@@ -3955,6 +4741,10 @@ export type PutStudioPagesByPageIdResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             /**
@@ -4698,6 +5488,14 @@ export type GetStudioPagesByPageIdProductsResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -4708,6 +5506,35 @@ export type GetStudioPagesByPageIdProductsResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         }>;
     };
@@ -4737,6 +5564,31 @@ export type PostStudioPagesByPageIdProductsData = {
          * `image` asset for the shop tile
          */
         preview_asset_id?: string | null;
+        /**
+         * Cosmetics: camera of the studio's preview capture (to shoot it again later)
+         */
+        preview_camera?: {
+            /**
+             * Horizontal angle; 0 = front, π = back
+             */
+            azimuth: number;
+            /**
+             * Vertical angle; 0 = above, π/2 = level
+             */
+            polar: number;
+            /**
+             * Zoom of the viewer; larger = closer
+             */
+            zoom: number;
+            /**
+             * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+             */
+            skin_opacity?: number;
+            /**
+             * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+             */
+            target_y?: number;
+        } | null;
         sort_order?: number;
     };
     path: {
@@ -4821,6 +5673,14 @@ export type PostStudioPagesByPageIdProductsResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -4831,6 +5691,35 @@ export type PostStudioPagesByPageIdProductsResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         };
     };
@@ -4968,6 +5857,14 @@ export type GetStudioPagesByPageIdProductsByProductIdResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -4978,6 +5875,35 @@ export type GetStudioPagesByPageIdProductsByProductIdResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         };
     };
@@ -5006,6 +5932,31 @@ export type PutStudioPagesByPageIdProductsByProductIdData = {
          * `image` asset for the shop tile
          */
         preview_asset_id?: string | null;
+        /**
+         * Cosmetics: camera of the studio's preview capture (to shoot it again later)
+         */
+        preview_camera?: {
+            /**
+             * Horizontal angle; 0 = front, π = back
+             */
+            azimuth: number;
+            /**
+             * Vertical angle; 0 = above, π/2 = level
+             */
+            polar: number;
+            /**
+             * Zoom of the viewer; larger = closer
+             */
+            zoom: number;
+            /**
+             * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+             */
+            skin_opacity?: number;
+            /**
+             * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+             */
+            target_y?: number;
+        } | null;
         sort_order?: number;
     };
     path: {
@@ -5091,6 +6042,14 @@ export type PutStudioPagesByPageIdProductsByProductIdResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -5101,6 +6060,35 @@ export type PutStudioPagesByPageIdProductsByProductIdResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         };
     };
@@ -5193,6 +6181,14 @@ export type PostStudioPagesByPageIdProductsByProductIdPublishResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -5203,6 +6199,35 @@ export type PostStudioPagesByPageIdProductsByProductIdPublishResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         };
     };
@@ -5295,6 +6320,14 @@ export type PostStudioPagesByPageIdProductsByProductIdUnpublishResponses = {
                 sort_order: number;
             }>;
             sort_order: number;
+            /**
+             * Users who liked it
+             */
+            like_count: number;
+            /**
+             * Minecraft accounts wearing it (recounted every few minutes)
+             */
+            use_count: number;
             published_at: number | null;
             created_at: number;
             status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -5305,6 +6338,35 @@ export type PostStudioPagesByPageIdProductsByProductIdUnpublishResponses = {
                 id: number;
                 display_name: string;
                 avatar_url: string;
+            } | null;
+            /**
+             * Users who saved it to their wardrobe (recounted every few minutes)
+             */
+            save_count: number;
+            /**
+             * Cosmetics: camera of the studio's preview capture
+             */
+            preview_camera: {
+                /**
+                 * Horizontal angle; 0 = front, π = back
+                 */
+                azimuth: number;
+                /**
+                 * Vertical angle; 0 = above, π/2 = level
+                 */
+                polar: number;
+                /**
+                 * Zoom of the viewer; larger = closer
+                 */
+                zoom: number;
+                /**
+                 * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                 */
+                skin_opacity?: number;
+                /**
+                 * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                 */
+                target_y?: number;
             } | null;
         };
     };
@@ -6322,6 +7384,14 @@ export type GetModerationProductsResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6332,6 +7402,35 @@ export type GetModerationProductsResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6349,6 +7448,10 @@ export type GetModerationProductsResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -6435,6 +7538,14 @@ export type GetModerationProductsByProductIdResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6445,6 +7556,35 @@ export type GetModerationProductsByProductIdResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6462,6 +7602,10 @@ export type GetModerationProductsByProductIdResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -6569,6 +7713,14 @@ export type PostModerationProductsByProductIdApproveResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6579,6 +7731,35 @@ export type PostModerationProductsByProductIdApproveResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6596,6 +7777,10 @@ export type PostModerationProductsByProductIdApproveResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -6703,6 +7888,14 @@ export type PostModerationProductsByProductIdRejectResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6713,6 +7906,35 @@ export type PostModerationProductsByProductIdRejectResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6730,6 +7952,10 @@ export type PostModerationProductsByProductIdRejectResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -6829,6 +8055,14 @@ export type PostModerationProductsByProductIdDisableResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6839,6 +8073,35 @@ export type PostModerationProductsByProductIdDisableResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6856,6 +8119,10 @@ export type PostModerationProductsByProductIdDisableResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -6950,6 +8217,14 @@ export type PostModerationProductsByProductIdRestoreResponses = {
                     sort_order: number;
                 }>;
                 sort_order: number;
+                /**
+                 * Users who liked it
+                 */
+                like_count: number;
+                /**
+                 * Minecraft accounts wearing it (recounted every few minutes)
+                 */
+                use_count: number;
                 published_at: number | null;
                 created_at: number;
                 status: 'draft' | 'pending_review' | 'published' | 'rejected' | 'disabled';
@@ -6960,6 +8235,35 @@ export type PostModerationProductsByProductIdRestoreResponses = {
                     id: number;
                     display_name: string;
                     avatar_url: string;
+                } | null;
+                /**
+                 * Users who saved it to their wardrobe (recounted every few minutes)
+                 */
+                save_count: number;
+                /**
+                 * Cosmetics: camera of the studio's preview capture
+                 */
+                preview_camera: {
+                    /**
+                     * Horizontal angle; 0 = front, π = back
+                     */
+                    azimuth: number;
+                    /**
+                     * Vertical angle; 0 = above, π/2 = level
+                     */
+                    polar: number;
+                    /**
+                     * Zoom of the viewer; larger = closer
+                     */
+                    zoom: number;
+                    /**
+                     * Opacity of the mannequin the cosmetic is shown on (0 = invisible)
+                     */
+                    skin_opacity?: number;
+                    /**
+                     * Height the camera looks at, in skin pixels from the waist (about 12 = head)
+                     */
+                    target_y?: number;
                 } | null;
             };
             page: {
@@ -6977,6 +8281,10 @@ export type PostModerationProductsByProductIdRestoreResponses = {
                     url: string;
                 } | null;
                 sort_order: number;
+                /**
+                 * Users following the page
+                 */
+                follower_count: number;
                 created_at: number;
                 status: 'active' | 'hidden';
             };
@@ -7039,6 +8347,10 @@ export type GetModerationPagesResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -7138,6 +8450,10 @@ export type GetModerationPagesByPageIdResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -7258,6 +8574,10 @@ export type PostModerationPagesByPageIdApproveResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -7378,6 +8698,10 @@ export type PostModerationPagesByPageIdRejectResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -7482,6 +8806,10 @@ export type PostModerationPagesByPageIdHideResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -7581,6 +8909,10 @@ export type PostModerationPagesByPageIdUnhideResponses = {
                 url: string;
             } | null;
             sort_order: number;
+            /**
+             * Users following the page
+             */
+            follower_count: number;
             created_at: number;
             status: 'active' | 'hidden';
             status_note: string | null;
@@ -8390,6 +9722,7 @@ export type GetAdminReleasesResponses = {
             modrinth_state: 'skipped' | 'pending' | 'published' | 'failed';
             modrinth_url: string | null;
             modrinth_error: string | null;
+            minecraft_version: string | null;
             published_at: number | null;
             created_at: number;
             created_by: {
@@ -8480,6 +9813,7 @@ export type PostAdminReleasesResponses = {
             modrinth_state: 'skipped' | 'pending' | 'published' | 'failed';
             modrinth_url: string | null;
             modrinth_error: string | null;
+            minecraft_version: string | null;
             published_at: number | null;
             created_at: number;
             created_by: {
@@ -8658,6 +9992,7 @@ export type GetAdminReleasesByVersionResponses = {
             modrinth_state: 'skipped' | 'pending' | 'published' | 'failed';
             modrinth_url: string | null;
             modrinth_error: string | null;
+            minecraft_version: string | null;
             published_at: number | null;
             created_at: number;
             created_by: {
@@ -8733,6 +10068,7 @@ export type PutAdminReleasesByVersionResponses = {
             modrinth_state: 'skipped' | 'pending' | 'published' | 'failed';
             modrinth_url: string | null;
             modrinth_error: string | null;
+            minecraft_version: string | null;
             published_at: number | null;
             created_at: number;
             created_by: {
@@ -8805,6 +10141,7 @@ export type PostAdminReleasesByVersionRetryResponses = {
             modrinth_state: 'skipped' | 'pending' | 'published' | 'failed';
             modrinth_url: string | null;
             modrinth_error: string | null;
+            minecraft_version: string | null;
             published_at: number | null;
             created_at: number;
             created_by: {

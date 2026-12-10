@@ -34,7 +34,7 @@ Cosmetics don't compete like that. LeiCraft cosmetics and another mod's cosmetic
 
 ## Essential
 
-[Essential](https://modrinth.com/mod/essential) is a normal Fabric mod, and builds for Fabric 26.3 exist (the latest we saw was from 2 November 2026). You can install it next to LeiCraftClient.
+[Essential](https://modrinth.com/mod/essential) is a normal Fabric mod, and builds for Fabric 26.4 exist (the latest we saw, 1.5.3, is from 8 December 2026). You can install it next to LeiCraftClient.
 
 Essential has its own capes and cosmetics, and it has covered up other mods' capes before: its changelog once listed a fix for "capes from Capes Mod not appearing with Essential installed". If your LeiCraft cape doesn't show while Essential is installed:
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useMinecraftAccountsStore } from "~/composables/stores/useMinecraftAccountsStore";
+import { useSocialStore } from "~/composables/stores/useSocialStore";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 
 const toast = useToast();
@@ -17,6 +18,7 @@ async function onDeleteAccount() {
 
 	await userInfoStore.clear();
 	await useMinecraftAccountsStore().clear();
+	await useSocialStore().clear();
 	useAppCookies().sessionToken.set(null);
 	toast.add({ title: "Account deleted", description: "Goodbye!", color: "success" });
 	await navigateTo("/");

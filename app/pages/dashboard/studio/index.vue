@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FormSubmitEvent } from "@nuxt/ui";
-import { z } from "zod";
+// Namespace import: the dev server's SSR loader resolves `{ z }` from zod to undefined.
+import * as z from "zod";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 import type { CategoryID, StudioPage } from "~/utils/types";
 
@@ -156,6 +157,24 @@ async function create(event: FormSubmitEvent<CreateSchema>) {
 				</div>
 
 				<UAlert
+					v-if="isAdmin"
+					color="neutral"
+					variant="soft"
+					icon="i-lucide-shield"
+					title="Only your own pages are listed here"
+					description="Plus the official page. To manage any other partner or community page, open it under Moderation → Pages and click Manage."
+					:actions="[
+						{
+							label: 'All pages',
+							to: '/dashboard/moderation/pages',
+							color: 'neutral',
+							variant: 'outline',
+							icon: 'i-lucide-store',
+						},
+					]"
+				/>
+
+				<UAlert
 					v-if="!ownCommunityPage && !pages.loading.value"
 					color="primary"
 					variant="soft"
@@ -190,6 +209,9 @@ async function create(event: FormSubmitEvent<CreateSchema>) {
 						<div class="flex flex-wrap gap-2">
 							<UBadge v-if="page.member_role" color="neutral" variant="soft" class="capitalize">
 								{{ page.member_role }}
+							</UBadge>
+							<UBadge v-else-if="isAdmin" color="neutral" variant="soft" icon="i-lucide-shield">
+								Admin access
 							</UBadge>
 							<UBadge v-if="page.status === 'hidden'" color="error" variant="soft" icon="i-lucide-eye-off">
 								Hidden by moderators

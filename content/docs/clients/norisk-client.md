@@ -1,14 +1,14 @@
 ---
 title: NoRisk Client
-description: Add LeiCraftClient to a NoRisk Client profile for Minecraft 26.3 with Fabric, and choose which cape you show.
+description: Add LeiCraftClient to a NoRisk Client profile for Minecraft 26.4 with Fabric, and choose which cape you show.
 ---
 
-NoRisk Client is an open-source launcher and client (https://norisk.gg). It supports Minecraft 26.3 on Fabric, and its profiles can take mods from Modrinth and CurseForge or jar files you add yourself. That's all LeiCraftClient needs.
+NoRisk Client is an open-source launcher and client (https://norisk.gg). It supported Minecraft 26.3 on Fabric; for 26.4 (out since 8 December 2026) we couldn't confirm it yet at the time of writing, so check the version list when you create the profile. Its profiles can take mods from Modrinth and CurseForge or jar files you add yourself. That's all LeiCraftClient needs.
 
 ## What you need
 
 - The **NoRisk Client** launcher, signed in with your Microsoft account.
-- Three mods for 26.3 — you can add all of them from the launcher's mod search:
+- Three mods for 26.4 — you can add all of them from the launcher's mod search:
   - **LeiCraftClient** — [Modrinth](https://modrinth.com/mod/leicraftclient), also on the [download page](/download).
   - **Fabric API** — [Modrinth](https://modrinth.com/mod/fabric-api).
   - **Fabric Language Kotlin** 1.14.2 or newer — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
@@ -18,7 +18,7 @@ NoRisk Client is an open-source launcher and client (https://norisk.gg). It supp
 ::steps{level="3"}
 ### Create a profile
 
-Click **Create New Profile**. Choose Minecraft **26.3** and **Fabric** as the loader (not NeoForge or Forge), then create it.
+Click **Create New Profile**. Choose Minecraft **26.4** and **Fabric** as the loader (not NeoForge or Forge), then create it.
 
 ### Open the Content tab
 

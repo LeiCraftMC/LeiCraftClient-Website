@@ -50,7 +50,7 @@ usePageSeo({
 		</div>
 
 		<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-			<CatalogProductCard v-for="product in data.products" :key="product.id" :product="product" />
+			<CatalogProductCard v-for="product in data.products" :key="product.id" :product="product" likes />
 		</div>
 	</UContainer>
 </template>

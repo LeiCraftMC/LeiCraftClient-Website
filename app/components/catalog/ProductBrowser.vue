@@ -5,7 +5,7 @@
  */
 import { watchDebounced } from "@vueuse/core";
 import type { GetCatalogProductsData } from "~/api-client";
-import type { CategoryID, Product } from "~/utils/types";
+import type { CategoryID, Product, ProductOrder } from "~/utils/types";
 
 type Query = NonNullable<GetCatalogProductsData["query"]>;
 
@@ -28,11 +28,13 @@ const props = withDefaults(
 	},
 );
 
+/** Sort order; bind it (`v-model:order`) to preselect one, e.g. from a "See all" link. */
+const order = defineModel<ProductOrder>("order", { default: "featured" });
+
 const toast = useToast();
 
 const type = ref<"all" | "cape" | "cosmetic">("all");
 const categoryFilter = ref<"all" | CategoryID>("all");
-const order = ref<NonNullable<Query["order"]>>("featured");
 const search = ref("");
 
 const typeItems = [
@@ -44,10 +46,14 @@ const categoryItems = [
 	{ label: "All categories", value: "all" },
 	...CATEGORY_IDS.map((id) => ({ label: CATEGORY_INFO[id].label, value: id })),
 ];
-const orderItems = [
-	{ label: "Featured", value: "featured" },
+// Inside one page or collection "featured" is the members' own order.
+const scoped = props.pageId !== undefined || props.collectionId !== undefined;
+const orderItems: Array<{ label: string; value: ProductOrder }> = [
+	{ label: scoped ? "Featured" : "Recommended", value: "featured" },
+	{ label: "Trending", value: "trending" },
+	{ label: "Most liked", value: "likes" },
+	{ label: "Most worn", value: "uses" },
 	{ label: "Newest", value: "newest" },
-	{ label: "Oldest", value: "oldest" },
 	{ label: "Name", value: "name" },
 ];
 
@@ -135,7 +141,7 @@ watchDebounced(search, reload, { debounce: 300 });
 		</div>
 
 		<div v-if="products.length" class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-			<CatalogProductCard v-for="product in products" :key="product.id" :product="product" />
+			<CatalogProductCard v-for="product in products" :key="product.id" :product="product" likes />
 		</div>
 
 		<UEmpty

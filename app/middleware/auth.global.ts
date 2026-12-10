@@ -8,7 +8,7 @@
  * - `ONBOARDING_ROUTE` needs a session; with `REQUIRE_ONBOARDING`, signed-in users who haven't
  *   completed it are sent there first — except on `ONBOARDING_EXEMPT_PREFIXES` (the Minecraft
  *   link page must keep its one-time code).
- * - Everything else (landing page, shop, players) is public.
+ * - Everything else (landing page, shop, players) is public — except `/shop/following`.
  *
  * The backend enforces every role on its own; this guard is UX only. See docs/10-auth.md.
  */
@@ -16,7 +16,7 @@ import { useOnboardingStore } from "~/composables/stores/useOnboardingStore";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 
 const HOME_ROUTE = "/dashboard";
-const PROTECTED_PREFIXES = ["/dashboard", "/link"];
+const PROTECTED_PREFIXES = ["/dashboard", "/link", "/shop/following"];
 const STAFF_PREFIXES = ["/dashboard/moderation"];
 const ADMIN_PREFIXES = ["/dashboard/admin"];
 const PUBLIC_ROUTES: string[] = [];

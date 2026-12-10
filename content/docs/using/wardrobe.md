@@ -28,6 +28,14 @@ To wear anything, you need a linked Minecraft account: [Link your account](/docs
 
 You can also click **Equip on …** (with your Minecraft name). This puts the item on that account right away and saves it to your wardrobe. If you linked more than one account, pick the account in the **Minecraft account** list first. A cape replaces the cape you wear now. A cosmetic is added to the ones you wear, up to 10.
 
+### Likes, follows and your feed
+
+- Click the **heart** on an item to like it. Likes are public as a count and help good items show up higher in the shop.
+- Open a partner or community page and click **Follow**. New items of the pages you follow show up in **From pages you follow** on the [shop](/shop), and they rank higher in **Recommended for you**.
+- **Following & likes** at the top of the shop ([/shop/following](/shop/following)) lists your feed, the pages you follow and everything you liked.
+
+Liking and following are on the website only for now.
+
 ## Equip on the website
 
 Open [Wardrobe](/dashboard/wardrobe) in the dashboard. On the left you see a 3D preview with your skin.

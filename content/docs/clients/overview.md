@@ -1,19 +1,19 @@
 ---
 title: Compatibility with other clients
-description: LeiCraftClient is a Fabric mod, so it runs inside any client or launcher that lets you add Fabric mods for Minecraft 26.3.
+description: LeiCraftClient is a Fabric mod, so it runs inside any client or launcher that lets you add Fabric mods for Minecraft 26.4.
 ---
 
-LeiCraftClient is not a launcher and not a replacement for the client you already use. It's a normal **Fabric mod**. If your client lets you add your own Fabric mods for Minecraft 26.3, you can keep using it and add LeiCraftClient on top.
+LeiCraftClient is not a launcher and not a replacement for the client you already use. It's a normal **Fabric mod**. If your client lets you add your own Fabric mods for Minecraft 26.4, you can keep using it and add LeiCraftClient on top.
 
 ## What every setup needs
 
 Whatever client or launcher you use, the game needs:
 
-- **Minecraft Java Edition 26.3** — exactly this version.
-- **Fabric Loader 0.19.5 or newer.** Most clients install the loader for you.
+- **Minecraft Java Edition 26.4** — exactly this version.
+- **Fabric Loader 0.20.1 or newer.** Most clients install the loader for you.
 - **Three mods (jar files):**
   - **LeiCraftClient** — from the [download page](/download) or [Modrinth](https://modrinth.com/mod/leicraftclient).
-  - **Fabric API** for 26.3 — [Modrinth](https://modrinth.com/mod/fabric-api). Some clients already include it (Lunar Client does).
+  - **Fabric API** for 26.4 — [Modrinth](https://modrinth.com/mod/fabric-api). Some clients already include it (Lunar Client does).
   - **Fabric Language Kotlin** 1.14.2 or newer — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
 
 ::warning
@@ -27,24 +27,24 @@ See [Requirements](/docs/getting-started/requirements) for all versions in one p
 | Client or loader | Works? | How | Guide |
 | --- | --- | --- | --- |
 | Fabric + Minecraft Launcher | Works | Fabric installer, then the `mods` folder | [Fabric installer](/docs/install/fabric) |
-| Modrinth App | Works | Fabric 26.3 instance | [Modrinth App](/docs/install/modrinth-app) |
-| Prism Launcher | Works | Fabric 26.3 instance | [Prism Launcher](/docs/install/prism-launcher) |
-| CurseForge app | Works | Fabric 26.3 profile | [CurseForge](/docs/install/curseforge) |
-| ATLauncher and other launchers | Works | Any Fabric 26.3 instance with a `mods` folder | [Other launchers](/docs/install/other-launchers) |
-| Quilt | Works, unverified on 26.3 | Quilt Loader 0.30.2-beta.1 or newer, with Fabric API and Fabric Language Kotlin | [Quilt](/docs/install/quilt) |
-| NeoForge | Not yet | Needs Sinytra Connector, which has no 26.3 build yet | [NeoForge](/docs/install/neoforge) |
+| Modrinth App | Works | Fabric 26.4 instance | [Modrinth App](/docs/install/modrinth-app) |
+| Prism Launcher | Works | Fabric 26.4 instance | [Prism Launcher](/docs/install/prism-launcher) |
+| CurseForge app | Works | Fabric 26.4 profile | [CurseForge](/docs/install/curseforge) |
+| ATLauncher and other launchers | Works | Any Fabric 26.4 instance with a `mods` folder | [Other launchers](/docs/install/other-launchers) |
+| Quilt | Works, unverified on 26.4 | The newest Quilt Loader (it must stand in for Fabric Loader 0.20.1), with Fabric API and Fabric Language Kotlin | [Quilt](/docs/install/quilt) |
+| NeoForge | Not yet | Needs Sinytra Connector, which has no 26.4 build yet | [NeoForge](/docs/install/neoforge) |
 | Forge | No | Nothing runs Fabric mods on Forge for current versions | — |
-| Lunar Client | Works, unverified on 26.3 | Fabric profile, add the jars under **Mods** | [Lunar Client](/docs/clients/lunar-client) |
-| LabyMod | Not yet | Only once LabyMod offers 26.3 with Fabric (the newest we found was 26.2) | [LabyMod](/docs/clients/labymod) |
-| Dawn (formerly Feather Client) | Works, unverified on 26.3 | Modded profile with Fabric, then the **Mods** tab | [Dawn](/docs/clients/dawn) |
-| NoRisk Client | Works, unverified on 26.3 | Fabric 26.3 profile, then the **Content** tab | [NoRisk Client](/docs/clients/norisk-client) |
+| Lunar Client | Works, unverified on 26.4 | Fabric profile, add the jars under **Mods** | [Lunar Client](/docs/clients/lunar-client) |
+| LabyMod | Not yet | Only once LabyMod offers 26.4 with Fabric (the newest we found in November 2026 was 26.2) | [LabyMod](/docs/clients/labymod) |
+| Dawn (formerly Feather Client) | Works, unverified on 26.4 | Modded profile with Fabric, then the **Mods** tab | [Dawn](/docs/clients/dawn) |
+| NoRisk Client | Works, unverified on 26.4 | Fabric 26.4 profile, then the **Content** tab | [NoRisk Client](/docs/clients/norisk-client) |
 | Badlion Client | No | No way to add your own mods — use a Lunar Fabric profile instead | [Lunar Client](/docs/clients/lunar-client) |
 
 What the status words mean:
 
 - **Works** — a normal Fabric setup. Follow the guide and it runs.
-- **Works, unverified on 26.3** — the client supports your own Fabric mods, but we haven't confirmed this exact setup on Minecraft 26.3 yet. Try it; if it works (or doesn't), tell us on [Discord](https://discord.com/invite/3cdazADhtv).
-- **Not yet** — not possible today, but could be once the client or loader supports 26.3.
+- **Works, unverified on 26.4** — the client supports your own Fabric mods, but we haven't confirmed this exact setup on Minecraft 26.4 yet. Try it; if it works (or doesn't), tell us on [Discord](https://discord.com/invite/3cdazADhtv).
+- **Not yet** — not possible today, but could be once the client or loader supports 26.4.
 - **No** — not possible.
 
 ::note
@@ -59,7 +59,7 @@ Badlion has no feature to add your own mods. Lunar Client bought Badlion in Marc
 
 Ask two questions:
 
-1. Can you create a profile or instance for **Minecraft 26.3 with Fabric**?
+1. Can you create a profile or instance for **Minecraft 26.4 with Fabric**?
 2. Can you **add your own mods** — jar files, a `mods` folder, or a Modrinth search?
 
 If both answers are yes, it should work: add the three mods from above. If your client can't do one of them, use one of the launchers in the table for LeiCraftClient. You can still use your usual client for everything else.

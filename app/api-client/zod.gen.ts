@@ -165,6 +165,8 @@ export const zGetAccountWardrobeResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }),
@@ -476,6 +478,8 @@ export const zGetAccountMinecraftByUuidLoadoutResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }).nullable(),
@@ -516,6 +520,8 @@ export const zGetAccountMinecraftByUuidLoadoutResponse = z.object({
                     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
                 })),
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+                like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+                use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
                 published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
                 created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
             }),
@@ -580,6 +586,8 @@ export const zPutAccountMinecraftByUuidLoadoutResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }).nullable(),
@@ -620,6 +628,8 @@ export const zPutAccountMinecraftByUuidLoadoutResponse = z.object({
                     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
                 })),
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+                like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+                use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
                 published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
                 created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
             }),
@@ -672,6 +682,8 @@ export const zGetAccountInventoryResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }),
@@ -729,10 +741,279 @@ export const zPostAccountInventoryRedeemResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         granted_product_ids: z.array(z.int().gte(-9007199254740991).lte(9007199254740991))
+    })
+});
+
+export const zGetAccountLikesQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(48),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Liked products retrieved successfully
+ */
+export const zGetAccountLikesResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Liked products retrieved successfully'),
+    data: z.array(z.object({
+        product: z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            page_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            collection_id: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+            type: z.enum(['cape', 'cosmetic']),
+            name: z.string(),
+            description: z.string(),
+            availability: z.enum(['free', 'exclusive']),
+            listed: z.boolean(),
+            texture: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            preview: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            variants: z.array(z.object({
+                id: z.int().gte(-9007199254740991).lte(9007199254740991),
+                name: z.string(),
+                skin_model: z.enum([
+                    'any',
+                    'wide',
+                    'slim'
+                ]),
+                model: z.object({
+                    id: z.string(),
+                    url: z.string()
+                }),
+                texture: z.object({
+                    id: z.string(),
+                    url: z.string()
+                }),
+                sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
+            })),
+            sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+            created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+        }),
+        page: z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            category: z.enum([
+                'official',
+                'partner',
+                'community'
+            ]),
+            slug: z.string(),
+            name: z.string()
+        }),
+        liked_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+    }))
+});
+
+/**
+ * Liked product ids retrieved successfully
+ */
+export const zGetAccountLikesIdsResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Liked product ids retrieved successfully'),
+    data: z.array(z.int().gte(-9007199254740991).lte(9007199254740991))
+});
+
+export const zDeleteAccountLikesByProductIdPath = z.object({
+    productId: z.int().gt(0).lte(9007199254740991)
+});
+
+/**
+ * Like removed
+ */
+export const zDeleteAccountLikesByProductIdResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Like removed'),
+    data: z.object({
+        product_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        liked: z.boolean(),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable()
+    })
+});
+
+export const zPutAccountLikesByProductIdPath = z.object({
+    productId: z.int().gt(0).lte(9007199254740991)
+});
+
+/**
+ * Product liked
+ */
+export const zPutAccountLikesByProductIdResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Product liked'),
+    data: z.object({
+        product_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        liked: z.boolean(),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable()
+    })
+});
+
+export const zGetAccountFollowsQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(48),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Followed pages retrieved successfully
+ */
+export const zGetAccountFollowsResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Followed pages retrieved successfully'),
+    data: z.array(z.object({
+        page: z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            category: z.enum([
+                'official',
+                'partner',
+                'community'
+            ]),
+            slug: z.string(),
+            name: z.string(),
+            description: z.string(),
+            icon: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            banner: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+        }),
+        followed_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+    }))
+});
+
+/**
+ * Followed page ids retrieved successfully
+ */
+export const zGetAccountFollowsIdsResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Followed page ids retrieved successfully'),
+    data: z.array(z.int().gte(-9007199254740991).lte(9007199254740991))
+});
+
+export const zGetAccountFollowsFeedQuery = z.object({
+    type: z.enum(['cape', 'cosmetic']).optional(),
+    limit: z.int().gte(1).lte(100).optional().default(48),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Feed retrieved successfully
+ */
+export const zGetAccountFollowsFeedResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Feed retrieved successfully'),
+    data: z.array(z.object({
+        product: z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            page_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            collection_id: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+            type: z.enum(['cape', 'cosmetic']),
+            name: z.string(),
+            description: z.string(),
+            availability: z.enum(['free', 'exclusive']),
+            listed: z.boolean(),
+            texture: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            preview: z.object({
+                id: z.string(),
+                url: z.string()
+            }).nullable(),
+            variants: z.array(z.object({
+                id: z.int().gte(-9007199254740991).lte(9007199254740991),
+                name: z.string(),
+                skin_model: z.enum([
+                    'any',
+                    'wide',
+                    'slim'
+                ]),
+                model: z.object({
+                    id: z.string(),
+                    url: z.string()
+                }),
+                texture: z.object({
+                    id: z.string(),
+                    url: z.string()
+                }),
+                sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
+            })),
+            sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+            created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+        }),
+        page: z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            category: z.enum([
+                'official',
+                'partner',
+                'community'
+            ]),
+            slug: z.string(),
+            name: z.string()
+        })
+    }))
+});
+
+export const zDeleteAccountFollowsByPageIdPath = z.object({
+    pageId: z.int().gt(0).lte(9007199254740991)
+});
+
+/**
+ * Page unfollowed
+ */
+export const zDeleteAccountFollowsByPageIdResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Page unfollowed'),
+    data: z.object({
+        page_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        following: z.boolean(),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable()
+    })
+});
+
+export const zPutAccountFollowsByPageIdPath = z.object({
+    pageId: z.int().gt(0).lte(9007199254740991)
+});
+
+/**
+ * Page followed
+ */
+export const zPutAccountFollowsByPageIdResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Page followed'),
+    data: z.object({
+        page_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        following: z.boolean(),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable()
     })
 });
 
@@ -910,6 +1191,8 @@ export const zGetClientWardrobeResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }),
@@ -973,6 +1256,8 @@ export const zGetClientLoadoutResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }).nullable(),
@@ -1013,6 +1298,8 @@ export const zGetClientLoadoutResponse = z.object({
                     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
                 })),
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+                like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+                use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
                 published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
                 created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
             }),
@@ -1073,6 +1360,8 @@ export const zPutClientLoadoutResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }).nullable(),
@@ -1113,6 +1402,8 @@ export const zPutClientLoadoutResponse = z.object({
                     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
                 })),
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+                like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+                use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
                 published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
                 created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
             }),
@@ -1317,7 +1608,8 @@ export const zGetPlayersByUuidResponse = z.object({
 export const zGetReleasesQuery = z.object({
     order: z.enum(['newest', 'oldest']).optional().default('newest'),
     limit: z.int().gte(1).lte(100).optional().default(10),
-    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    minecraft_version: z.string().regex(/^[0-9][0-9A-Za-z.+_-]{0,31}$/).optional()
 });
 
 /**
@@ -1335,8 +1627,13 @@ export const zGetReleasesResponse = z.object({
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         download_url: z.string(),
         modrinth_url: z.string().nullable(),
-        page_url: z.string()
+        page_url: z.string(),
+        minecraft_version: z.string().nullable()
     }))
+});
+
+export const zGetReleasesLatestQuery = z.object({
+    minecraft_version: z.string().regex(/^[0-9][0-9A-Za-z.+_-]{0,31}$/).optional()
 });
 
 /**
@@ -1354,7 +1651,8 @@ export const zGetReleasesLatestResponse = z.object({
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         download_url: z.string(),
         modrinth_url: z.string().nullable(),
-        page_url: z.string()
+        page_url: z.string(),
+        minecraft_version: z.string().nullable()
     })
 });
 
@@ -1377,7 +1675,8 @@ export const zGetReleasesByVersionResponse = z.object({
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         download_url: z.string(),
         modrinth_url: z.string().nullable(),
-        page_url: z.string()
+        page_url: z.string(),
+        minecraft_version: z.string().nullable()
     })
 });
 
@@ -1408,6 +1707,12 @@ export const zGetCatalogPagesQuery = z.object({
         'community'
     ]).optional(),
     search: z.string().min(1).max(64).optional(),
+    order: z.enum([
+        'featured',
+        'followers',
+        'newest',
+        'name'
+    ]).optional().default('featured'),
     limit: z.int().gte(1).lte(100).optional().default(50),
     offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
 });
@@ -1438,6 +1743,7 @@ export const zGetCatalogPagesResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         product_count: z.int().gte(-9007199254740991).lte(9007199254740991)
     }))
@@ -1478,6 +1784,7 @@ export const zGetCatalogPagesBySlugByCategoryBySlugResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         product_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         owner: z.object({
@@ -1518,6 +1825,7 @@ export const zGetCatalogPagesByPageIdResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         product_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         owner: z.object({
@@ -1597,6 +1905,7 @@ export const zGetCatalogCollectionsByCollectionIdResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }),
         products: z.array(z.object({
@@ -1635,6 +1944,8 @@ export const zGetCatalogCollectionsByCollectionIdResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }))
@@ -1654,6 +1965,9 @@ export const zGetCatalogProductsQuery = z.object({
     search: z.string().min(1).max(64).optional(),
     order: z.enum([
         'featured',
+        'trending',
+        'likes',
+        'uses',
         'newest',
         'oldest',
         'name'
@@ -1705,6 +2019,63 @@ export const zGetCatalogProductsResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+        created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
+    }))
+});
+
+export const zGetCatalogRecommendationsQuery = z.object({
+    type: z.enum(['cape', 'cosmetic']).optional(),
+    limit: z.int().gte(1).lte(48).optional().default(12)
+});
+
+/**
+ * Recommendations retrieved successfully
+ */
+export const zGetCatalogRecommendationsResponse = z.object({
+    success: z.literal(true),
+    code: z.literal(200),
+    message: z.literal('Recommendations retrieved successfully'),
+    data: z.array(z.object({
+        id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        page_id: z.int().gte(-9007199254740991).lte(9007199254740991),
+        collection_id: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+        type: z.enum(['cape', 'cosmetic']),
+        name: z.string(),
+        description: z.string(),
+        availability: z.enum(['free', 'exclusive']),
+        listed: z.boolean(),
+        texture: z.object({
+            id: z.string(),
+            url: z.string()
+        }).nullable(),
+        preview: z.object({
+            id: z.string(),
+            url: z.string()
+        }).nullable(),
+        variants: z.array(z.object({
+            id: z.int().gte(-9007199254740991).lte(9007199254740991),
+            name: z.string(),
+            skin_model: z.enum([
+                'any',
+                'wide',
+                'slim'
+            ]),
+            model: z.object({
+                id: z.string(),
+                url: z.string()
+            }),
+            texture: z.object({
+                id: z.string(),
+                url: z.string()
+            }),
+            sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
+        })),
+        sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
     }))
@@ -1757,6 +2128,8 @@ export const zGetCatalogProductsByProductIdResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         page: z.object({
@@ -1778,6 +2151,7 @@ export const zGetCatalogProductsByProductIdResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991)
         }),
         collection: z.object({
@@ -1916,6 +2290,7 @@ export const zGetStudioPagesResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -1972,6 +2347,7 @@ export const zPostStudioPagesResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -2034,6 +2410,7 @@ export const zGetStudioPagesByPageIdResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -2091,6 +2468,7 @@ export const zPutStudioPagesByPageIdResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -2429,6 +2807,8 @@ export const zGetStudioPagesByPageIdProductsResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2445,6 +2825,14 @@ export const zGetStudioPagesByPageIdProductsResponse = z.object({
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     }))
 });
@@ -2458,6 +2846,13 @@ export const zPostStudioPagesByPageIdProductsBody = z.object({
     listed: z.boolean().optional(),
     texture_asset_id: z.string().nullish(),
     preview_asset_id: z.string().nullish(),
+    preview_camera: z.object({
+        azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+        polar: z.number().gte(0).lte(3.141592653589793),
+        zoom: z.number().gte(0.2).lte(4),
+        skin_opacity: z.number().gte(0).lte(1).optional(),
+        target_y: z.number().gte(-24).lte(24).optional()
+    }).nullish(),
     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991).optional()
 });
 
@@ -2508,6 +2903,8 @@ export const zPostStudioPagesByPageIdProductsResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2524,6 +2921,14 @@ export const zPostStudioPagesByPageIdProductsResponse = z.object({
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     })
 });
@@ -2591,6 +2996,8 @@ export const zGetStudioPagesByPageIdProductsByProductIdResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2607,6 +3014,14 @@ export const zGetStudioPagesByPageIdProductsByProductIdResponse = z.object({
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     })
 });
@@ -2619,6 +3034,13 @@ export const zPutStudioPagesByPageIdProductsByProductIdBody = z.object({
     listed: z.boolean().optional(),
     texture_asset_id: z.string().nullish(),
     preview_asset_id: z.string().nullish(),
+    preview_camera: z.object({
+        azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+        polar: z.number().gte(0).lte(3.141592653589793),
+        zoom: z.number().gte(0.2).lte(4),
+        skin_opacity: z.number().gte(0).lte(1).optional(),
+        target_y: z.number().gte(-24).lte(24).optional()
+    }).nullish(),
     sort_order: z.int().gte(-9007199254740991).lte(9007199254740991).optional()
 });
 
@@ -2670,6 +3092,8 @@ export const zPutStudioPagesByPageIdProductsByProductIdResponse = z.object({
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2686,6 +3110,14 @@ export const zPutStudioPagesByPageIdProductsByProductIdResponse = z.object({
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     })
 });
@@ -2738,6 +3170,8 @@ export const zPostStudioPagesByPageIdProductsByProductIdPublishResponse = z.obje
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2754,6 +3188,14 @@ export const zPostStudioPagesByPageIdProductsByProductIdPublishResponse = z.obje
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     })
 });
@@ -2806,6 +3248,8 @@ export const zPostStudioPagesByPageIdProductsByProductIdUnpublishResponse = z.ob
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
         })),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum([
@@ -2822,6 +3266,14 @@ export const zPostStudioPagesByPageIdProductsByProductIdUnpublishResponse = z.ob
             id: z.int().gte(-9007199254740991).lte(9007199254740991),
             display_name: z.string(),
             avatar_url: z.string()
+        }).nullable(),
+        save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+        preview_camera: z.object({
+            azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+            polar: z.number().gte(0).lte(3.141592653589793),
+            zoom: z.number().gte(0.2).lte(4),
+            skin_opacity: z.number().gte(0).lte(1).optional(),
+            target_y: z.number().gte(-24).lte(24).optional()
         }).nullable()
     })
 });
@@ -3315,6 +3767,8 @@ export const zGetModerationProductsResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3331,6 +3785,14 @@ export const zGetModerationProductsResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3352,6 +3814,7 @@ export const zGetModerationProductsResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3406,6 +3869,8 @@ export const zGetModerationProductsByProductIdResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3422,6 +3887,14 @@ export const zGetModerationProductsByProductIdResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3443,6 +3916,7 @@ export const zGetModerationProductsByProductIdResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3501,6 +3975,8 @@ export const zPostModerationProductsByProductIdApproveResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3517,6 +3993,14 @@ export const zPostModerationProductsByProductIdApproveResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3538,6 +4022,7 @@ export const zPostModerationProductsByProductIdApproveResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3596,6 +4081,8 @@ export const zPostModerationProductsByProductIdRejectResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3612,6 +4099,14 @@ export const zPostModerationProductsByProductIdRejectResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3633,6 +4128,7 @@ export const zPostModerationProductsByProductIdRejectResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3691,6 +4187,8 @@ export const zPostModerationProductsByProductIdDisableResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3707,6 +4205,14 @@ export const zPostModerationProductsByProductIdDisableResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3728,6 +4234,7 @@ export const zPostModerationProductsByProductIdDisableResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3782,6 +4289,8 @@ export const zPostModerationProductsByProductIdRestoreResponse = z.object({
                 sort_order: z.int().gte(-9007199254740991).lte(9007199254740991)
             })),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            like_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            use_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum([
@@ -3798,6 +4307,14 @@ export const zPostModerationProductsByProductIdRestoreResponse = z.object({
                 id: z.int().gte(-9007199254740991).lte(9007199254740991),
                 display_name: z.string(),
                 avatar_url: z.string()
+            }).nullable(),
+            save_count: z.int().gte(-9007199254740991).lte(9007199254740991),
+            preview_camera: z.object({
+                azimuth: z.number().gte(-3.141592653589793).lte(3.141592653589793),
+                polar: z.number().gte(0).lte(3.141592653589793),
+                zoom: z.number().gte(0.2).lte(4),
+                skin_opacity: z.number().gte(0).lte(1).optional(),
+                target_y: z.number().gte(-24).lte(24).optional()
             }).nullable()
         }),
         page: z.object({
@@ -3819,6 +4336,7 @@ export const zPostModerationProductsByProductIdRestoreResponse = z.object({
                 url: z.string()
             }).nullable(),
             sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+            follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
             created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
             status: z.enum(['active', 'hidden'])
         })
@@ -3864,6 +4382,7 @@ export const zGetModerationPagesResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -3934,6 +4453,7 @@ export const zGetModerationPagesByPageIdResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -4008,6 +4528,7 @@ export const zPostModerationPagesByPageIdApproveResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -4082,6 +4603,7 @@ export const zPostModerationPagesByPageIdRejectResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -4156,6 +4678,7 @@ export const zPostModerationPagesByPageIdHideResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -4226,6 +4749,7 @@ export const zPostModerationPagesByPageIdUnhideResponse = z.object({
             url: z.string()
         }).nullable(),
         sort_order: z.int().gte(-9007199254740991).lte(9007199254740991),
+        follower_count: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         status: z.enum(['active', 'hidden']),
         status_note: z.string().nullable(),
@@ -4727,6 +5251,7 @@ export const zGetAdminReleasesResponse = z.object({
         ]),
         modrinth_url: z.string().nullable(),
         modrinth_error: z.string().nullable(),
+        minecraft_version: z.string().nullable(),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_by: z.object({
@@ -4782,6 +5307,7 @@ export const zPostAdminReleasesResponse = z.object({
         ]),
         modrinth_url: z.string().nullable(),
         modrinth_error: z.string().nullable(),
+        minecraft_version: z.string().nullable(),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_by: z.object({
@@ -4856,6 +5382,7 @@ export const zGetAdminReleasesByVersionResponse = z.object({
         ]),
         modrinth_url: z.string().nullable(),
         modrinth_error: z.string().nullable(),
+        minecraft_version: z.string().nullable(),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_by: z.object({
@@ -4903,6 +5430,7 @@ export const zPutAdminReleasesByVersionResponse = z.object({
         ]),
         modrinth_url: z.string().nullable(),
         modrinth_error: z.string().nullable(),
+        minecraft_version: z.string().nullable(),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_by: z.object({
@@ -4945,6 +5473,7 @@ export const zPostAdminReleasesByVersionRetryResponse = z.object({
         ]),
         modrinth_url: z.string().nullable(),
         modrinth_error: z.string().nullable(),
+        minecraft_version: z.string().nullable(),
         published_at: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         created_at: z.int().gte(-9007199254740991).lte(9007199254740991),
         created_by: z.object({

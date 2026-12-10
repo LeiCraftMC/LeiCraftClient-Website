@@ -28,11 +28,11 @@ Yes. Everyone who plays with LeiCraftClient sees the capes and cosmetics of ever
 :::
 
 :::accordion-item{label="Does it work with Lunar Client, LabyMod or other clients?" icon="i-lucide-circle-help"}
-LeiCraftClient is a normal Fabric mod, not a separate client. It works in clients and launchers that let you add your own Fabric mods for Minecraft 26.3. Not every client can do that yet. The [compatibility overview](/docs/clients/overview) lists each client.
+LeiCraftClient is a normal Fabric mod, not a separate client. It works in clients and launchers that let you add your own Fabric mods for Minecraft 26.4. Not every client can do that yet. The [compatibility overview](/docs/clients/overview) lists each client.
 :::
 
 :::accordion-item{label="Which Minecraft versions are supported?" icon="i-lucide-circle-help"}
-The current release needs **Minecraft Java Edition 26.3** — exactly this version — with **Fabric Loader 0.19.5** or newer, **Fabric API** and **Fabric Language Kotlin**. See [Requirements](/docs/getting-started/requirements).
+The current release needs **Minecraft Java Edition 26.4** — exactly this version — with **Fabric Loader 0.20.1** or newer, **Fabric API** and **Fabric Language Kotlin**. See [Requirements](/docs/getting-started/requirements).
 :::
 
 :::accordion-item{label="Does it work on Bedrock Edition?" icon="i-lucide-circle-help"}

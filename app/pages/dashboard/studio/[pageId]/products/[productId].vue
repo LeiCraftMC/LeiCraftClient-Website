@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { useMinecraftAccountsStore } from "~/composables/stores/useMinecraftAccountsStore";
-import type { AssetRef, ManagedProduct, StudioCollection, StudioPage } from "~/utils/types";
+import type {
+	AssetRef,
+	ManagedProduct,
+	PreviewCamera,
+	StudioCollection,
+	StudioPage,
+} from "~/utils/types";
 
 const route = useRoute();
 const toast = useToast();
@@ -58,6 +64,7 @@ interface ProductForm {
 	sort_order: number;
 	texture: AssetRef | null;
 	preview: AssetRef | null;
+	preview_camera: PreviewCamera | null;
 }
 
 const form = reactive<ProductForm>({
@@ -69,6 +76,7 @@ const form = reactive<ProductForm>({
 	sort_order: 0,
 	texture: null,
 	preview: null,
+	preview_camera: null,
 });
 
 function resetForm() {
@@ -83,6 +91,7 @@ function resetForm() {
 		sort_order: current.sort_order,
 		texture: current.texture,
 		preview: current.preview,
+		preview_camera: current.preview_camera,
 	} satisfies ProductForm);
 }
 
@@ -99,7 +108,8 @@ const dirty = computed(() => {
 		form.collection !== (current.collection_id ?? 0) ||
 		form.sort_order !== current.sort_order ||
 		form.texture?.id !== current.texture?.id ||
-		form.preview?.id !== current.preview?.id
+		form.preview?.id !== current.preview?.id ||
+		JSON.stringify(form.preview_camera) !== JSON.stringify(current.preview_camera)
 	);
 });
 
@@ -122,6 +132,7 @@ async function save() {
 				collection_id: form.collection || null,
 				sort_order: form.sort_order,
 				preview_asset_id: form.preview?.id ?? null,
+				preview_camera: form.preview_camera,
 				...(current.type === "cape" ? { texture_asset_id: form.texture?.id ?? null } : {}),
 			},
 		}),
@@ -192,6 +203,19 @@ async function deleteProduct() {
 	}
 	toast.add({ title: "Item deleted", icon: "i-lucide-trash-2", color: "success" });
 	await navigateTo(`/dashboard/studio/${pageId}`);
+}
+
+function onPreviewCaptured(asset: AssetRef, camera: PreviewCamera) {
+	form.preview = asset;
+	form.preview_camera = camera;
+	toast.add({
+		title: "Shop image captured",
+		description: isCommunity.value
+			? "Save to use it. A new image is checked by a moderator before it goes live."
+			: "Save to use it.",
+		icon: "i-lucide-camera",
+		color: "success",
+	});
 }
 
 // Preview
@@ -385,14 +409,27 @@ const viewerCosmetics = computed(() =>
 								@uploaded="form.texture = $event"
 							/>
 						</UFormField>
-						<UFormField label="Shop image" description="Optional tile image, otherwise the texture is shown.">
+						<UFormField
+							label="Shop image"
+							:description="
+								product.type === 'cape'
+									? 'Optional tile image, otherwise the texture is shown.'
+									: 'Upload a PNG or capture one in Shop image below.'
+							"
+						>
 							<StudioAssetUpload
 								kind="image"
 								:url="form.preview?.url"
 								:disabled="locked"
 								clearable
-								@uploaded="form.preview = $event"
-								@cleared="form.preview = null"
+								@uploaded="
+									form.preview = $event;
+									form.preview_camera = null;
+								"
+								@cleared="
+									form.preview = null;
+									form.preview_camera = null;
+								"
 							/>
 						</UFormField>
 					</div>
@@ -412,6 +449,21 @@ const viewerCosmetics = computed(() =>
 					:product="product"
 					:disabled="locked"
 					@changed="refresh()"
+				/>
+			</DashboardSectionCard>
+
+			<!-- Shop image of cosmetics -->
+			<DashboardSectionCard
+				v-if="product.type === 'cosmetic' && product.variants.length"
+				title="Shop image"
+				description="Shoot the tile image on a see-through mannequin"
+				icon="i-lucide-camera"
+			>
+				<StudioPreviewCapture
+					:variants="product.variants"
+					:camera="form.preview_camera"
+					:disabled="locked"
+					@captured="onPreviewCaptured"
 				/>
 			</DashboardSectionCard>
 

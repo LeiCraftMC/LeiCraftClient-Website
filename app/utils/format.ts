@@ -31,3 +31,13 @@ export function formatDuration(seconds: number): string {
 	if (seconds < 86400) return `${Math.floor(seconds / 3600)}h`;
 	return `${Math.floor(seconds / 86400)}d`;
 }
+
+const compactFormatter = new Intl.NumberFormat("en-US", {
+	notation: "compact",
+	maximumFractionDigits: 1,
+});
+
+/** 1234 → "1.2K": counters on tiles and buttons. */
+export function formatCount(value: number): string {
+	return compactFormatter.format(value);
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MINECRAFT_VERSION } from "~/data/marketing";
 import type { PublicRelease } from "~/utils/types";
 
 usePageSeo({
@@ -43,12 +44,16 @@ async function loadOlder() {
 	exhausted.value = res.data.length < PAGE_SIZE;
 }
 
-const requirements = [
-	{ name: "Minecraft Java Edition", version: "26.3", icon: "i-lucide-box" },
-	{ name: "Fabric Loader", version: "0.19.5 or newer", icon: "i-lucide-layers" },
-	{ name: "Fabric API", version: "for 26.3", icon: "i-lucide-puzzle" },
+// The Minecraft version of the release the big button downloads, so the requirements always
+// match that jar (also while the site is ahead of or behind the newest release).
+const minecraftVersion = computed(() => featured.value?.minecraft_version ?? MINECRAFT_VERSION);
+
+const requirements = computed(() => [
+	{ name: "Minecraft Java Edition", version: minecraftVersion.value, icon: "i-lucide-box" },
+	{ name: "Fabric Loader", version: "0.20.1 or newer", icon: "i-lucide-layers" },
+	{ name: "Fabric API", version: `for ${minecraftVersion.value}`, icon: "i-lucide-puzzle" },
 	{ name: "Fabric Language Kotlin", version: "1.14.2 or newer", icon: "i-lucide-code" },
-];
+]);
 
 const faq = [
 	{
@@ -120,8 +125,9 @@ const faq = [
 					</UButton>
 				</div>
 				<p v-if="featured" class="text-sm text-slate-500">
-					{{ featured.channel === "stable" ? "Stable" : "Pre-release" }} · released
-					{{ formatDate(featured.published_at) }} ·
+					{{ featured.channel === "stable" ? "Stable" : "Pre-release" }} ·
+					<template v-if="featured.minecraft_version">for Minecraft {{ featured.minecraft_version }} · </template>
+					released {{ formatDate(featured.published_at) }} ·
 					<NuxtLink :to="`#${releaseAnchor(featured.version)}`" class="text-primary-400 hover:underline">
 						changelog
 					</NuxtLink>
@@ -160,7 +166,8 @@ const faq = [
 					<p class="text-sm text-primary-400">1</p>
 					<p class="mt-1 font-medium text-white">Install Fabric</p>
 					<p class="mt-1 text-sm text-slate-400">
-						Use the Fabric installer or a launcher like Prism or Modrinth App for Minecraft 26.3.
+						Use the Fabric installer or a launcher like Prism or Modrinth App for Minecraft
+						{{ minecraftVersion }}.
 					</p>
 				</li>
 				<li class="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
@@ -196,6 +203,7 @@ const faq = [
 							<h3 class="font-semibold text-white">{{ release.title }}</h3>
 							<p class="text-xs text-slate-500">
 								<span class="font-mono">v{{ release.version }}</span>
+								<template v-if="release.minecraft_version"> · Minecraft {{ release.minecraft_version }}</template>
 								· {{ formatDate(release.published_at) }}
 							</p>
 						</div>

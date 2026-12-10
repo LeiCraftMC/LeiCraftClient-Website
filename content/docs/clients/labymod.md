@@ -1,23 +1,23 @@
 ---
 title: LabyMod
-description: Add LeiCraftClient to a LabyMod Fabric modpack, once LabyMod offers Minecraft 26.3 with Fabric.
+description: Add LeiCraftClient to a LabyMod Fabric modpack, once LabyMod offers Minecraft 26.4 with Fabric.
 ---
 
 LabyMod 4 and the Laby launcher can run Fabric mods through **modpacks**. The launcher comes with LabyMod's Fabric Loader already installed, and its mod manager lists mods from Modrinth — where LeiCraftClient, Fabric API and Fabric Language Kotlin all are.
 
 ::warning
-LeiCraftClient needs **Minecraft 26.3** exactly. At the time of writing, the newest version we found LabyMod supporting was **26.2** (LabyMod 4.5.9). Before you start, check that the Laby launcher offers **26.3 with Fabric**. Until it does, use another launcher for LeiCraftClient, for example the [Modrinth App](/docs/install/modrinth-app) or [Prism Launcher](/docs/install/prism-launcher).
+LeiCraftClient needs **Minecraft 26.4** exactly. When we last checked (November 2026), the newest version LabyMod supported was **26.2** (LabyMod 4.5.9). Before you start, check that the Laby launcher offers **26.4 with Fabric**. Until it does, use another launcher for LeiCraftClient, for example the [Modrinth App](/docs/install/modrinth-app) or [Prism Launcher](/docs/install/prism-launcher).
 ::
 
 ## What you need
 
-- The **Laby launcher** (https://www.labymod.net), signed in with your Microsoft account, with Minecraft **26.3** and **Fabric** available.
-- Three mods for 26.3 — you can add all of them from LabyMod's mod manager:
+- The **Laby launcher** (https://www.labymod.net), signed in with your Microsoft account, with Minecraft **26.4** and **Fabric** available.
+- Three mods for 26.4 — you can add all of them from LabyMod's mod manager:
   - **LeiCraftClient** — also on the [download page](/download) and [Modrinth](https://modrinth.com/mod/leicraftclient).
   - **Fabric API** — [Modrinth](https://modrinth.com/mod/fabric-api).
   - **Fabric Language Kotlin** 1.14.2 or newer — [Modrinth](https://modrinth.com/mod/fabric-language-kotlin).
 
-LeiCraftClient also needs **Fabric Loader 0.19.5 or newer**. LabyMod installs its own; if the game says the loader is too old, LabyMod has to update first.
+LeiCraftClient also needs **Fabric Loader 0.20.1 or newer**. LabyMod installs its own; if the game says the loader is too old, LabyMod has to update first.
 
 ::note
 We couldn't check every LabyMod screen ourselves, so a button may be named slightly differently in your version. The steps stay the same.
@@ -26,9 +26,9 @@ We couldn't check every LabyMod screen ourselves, so a button may be named sligh
 ## Install
 
 ::steps{level="3"}
-### Check that 26.3 is available
+### Check that 26.4 is available
 
-In the Laby launcher, check that you can create a modpack (or instance) for Minecraft **26.3** with **Fabric**. If 26.3 isn't offered yet, stop here and use another launcher for now.
+In the Laby launcher, check that you can create a modpack (or instance) for Minecraft **26.4** with **Fabric**. If 26.4 isn't offered yet, stop here and use another launcher for now.
 
 ### Open the mod manager
 
@@ -36,7 +36,7 @@ Click the puzzle icon in the top right. It opens the mod and addon manager, whic
 
 ### Add LeiCraftClient to a modpack
 
-Search for "LeiCraft" and add **LeiCraftClient** to a modpack for 26.3 with Fabric.
+Search for "LeiCraft" and add **LeiCraftClient** to a modpack for 26.4 with Fabric.
 
 ### Add the two dependencies
 

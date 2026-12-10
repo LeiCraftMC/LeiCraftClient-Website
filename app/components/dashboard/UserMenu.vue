@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DropdownMenuItem } from "@nuxt/ui";
 import { useMinecraftAccountsStore } from "~/composables/stores/useMinecraftAccountsStore";
+import { useSocialStore } from "~/composables/stores/useSocialStore";
 import { useUserInfoStore } from "~/composables/stores/useUserStore";
 
 defineProps<{
@@ -31,6 +32,7 @@ async function logout() {
 	// Clear local state regardless of the API result.
 	await userInfoStore.clear();
 	await useMinecraftAccountsStore().clear();
+	await useSocialStore().clear();
 	useAppCookies().sessionToken.set(null);
 
 	if (!result.success) {
