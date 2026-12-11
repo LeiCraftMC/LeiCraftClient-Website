@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * Follow / unfollow a partner or community page, with its follower count. Signed-out visitors are
- * sent to the login.
+ * Follow / unfollow a page, with its follower count. Everyone follows the official page from their
+ * first login until they unfollow it. Signed-out visitors are sent to the login.
  */
 import { useSocialStore } from "~/composables/stores/useSocialStore";
 

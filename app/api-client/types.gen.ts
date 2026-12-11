@@ -2005,14 +2005,6 @@ export type PutAccountFollowsByPageIdErrors = {
         message: 'Page not found';
     };
     /**
-     * The official page can't be followed
-     */
-    409: {
-        success: false;
-        code: 409;
-        message: 'The official page can\'t be followed';
-    };
-    /**
      * Too many follows. Try again later.
      */
     429: {

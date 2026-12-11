@@ -17,6 +17,7 @@ useSeoMeta({
 const toast = useToast();
 const user = await useUserInfoStore().use();
 const isAdmin = computed(() => user.value?.role === "admin");
+const isStaff = computed(() => isStaffRole(user.value?.role));
 
 const pages = await useAPIAsyncData<StudioPage[]>("studio-pages", async () => {
 	const res = await useAPI((api) => api.getStudioPages({ query: {} }));
@@ -150,29 +151,28 @@ async function create(event: FormSubmitEvent<CreateSchema>) {
 
 		<template #body>
 			<DashboardPageBody>
-				<div v-if="isAdmin || !ownCommunityPage" class="flex justify-end">
-					<UButton icon="i-lucide-plus" class="w-full justify-center sm:w-auto" @click="openCreate">
+				<div v-if="isStaff || !ownCommunityPage" class="flex flex-wrap justify-end gap-2">
+					<!-- Only your own pages are listed here (admins: plus the official page); every
+					     other page is under Moderation → Pages. -->
+					<UButton
+						v-if="isStaff"
+						to="/dashboard/moderation/pages"
+						icon="i-lucide-store"
+						color="neutral"
+						variant="outline"
+						title="Every page in the shop, under Moderation → Pages"
+					>
+						All pages
+					</UButton>
+					<UButton
+						v-if="isAdmin || !ownCommunityPage"
+						icon="i-lucide-plus"
+						class="justify-center"
+						@click="openCreate"
+					>
 						{{ isAdmin ? "New page" : "Create my page" }}
 					</UButton>
 				</div>
-
-				<UAlert
-					v-if="isAdmin"
-					color="neutral"
-					variant="soft"
-					icon="i-lucide-shield"
-					title="Only your own pages are listed here"
-					description="Plus the official page. To manage any other partner or community page, open it under Moderation → Pages and click Manage."
-					:actions="[
-						{
-							label: 'All pages',
-							to: '/dashboard/moderation/pages',
-							color: 'neutral',
-							variant: 'outline',
-							icon: 'i-lucide-store',
-						},
-					]"
-				/>
 
 				<UAlert
 					v-if="!ownCommunityPage && !pages.loading.value"

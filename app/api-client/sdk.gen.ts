@@ -367,7 +367,7 @@ export const putAccountLikesByProductId = <TComposable extends Composable = '$fe
 /**
  * List followed pages
  *
- * Public partner and community pages the user follows, most recently followed first.
+ * Public pages the user follows, most recently followed first. Every user follows the official page from the start until they unfollow it.
  */
 export const getAccountFollows = <TComposable extends Composable = '$fetch', DefaultT extends GetAccountFollowsResponse = GetAccountFollowsResponse>(options: Options<TComposable, GetAccountFollowsData, GetAccountFollowsResponse, DefaultT>): RequestResult<TComposable, GetAccountFollowsResponse | DefaultT, DefaultT> => (options.client ?? client).get<TComposable, GetAccountFollowsResponse | DefaultT, GetAccountFollowsError, DefaultT>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -411,7 +411,7 @@ export const deleteAccountFollowsByPageId = <TComposable extends Composable = '$
 /**
  * Follow a page
  *
- * Follow a public partner or community page: its new items show up in the following feed and rank higher in your recommendations. Following twice changes nothing.
+ * Follow a public page: its new items show up in the following feed and rank higher in your recommendations. Following twice changes nothing. Every user follows the official page from the start; unfollowing it sticks.
  */
 export const putAccountFollowsByPageId = <TComposable extends Composable = '$fetch', DefaultT extends PutAccountFollowsByPageIdResponse = PutAccountFollowsByPageIdResponse>(options: Options<TComposable, PutAccountFollowsByPageIdData, PutAccountFollowsByPageIdResponse, DefaultT>): RequestResult<TComposable, PutAccountFollowsByPageIdResponse | DefaultT, DefaultT> => (options.client ?? client).put<TComposable, PutAccountFollowsByPageIdResponse | DefaultT, PutAccountFollowsByPageIdError, DefaultT>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -698,7 +698,7 @@ export const getStudioPages = <TComposable extends Composable = '$fetch', Defaul
 /**
  * Create a page
  *
- * Users create their own `community` page (one per user) to upload capes and cosmetics. Admins create `partner` pages and the single `official` page (the LeiCraftClient team's shop — there is only one) and can assign an owner, who then manages the page and its members.
+ * Users create their own `community` page (one per user) to upload capes and cosmetics. Admins create `partner` pages and the single `official` page (the LeiCraftClient team's shop — there is only one; every user follows it from the start and can unfollow it) and can assign an owner, who then manages the page and its members.
  */
 export const postStudioPages = <TComposable extends Composable = '$fetch', DefaultT extends PostStudioPagesResponse = PostStudioPagesResponse>(options: Options<TComposable, PostStudioPagesData, PostStudioPagesResponse, DefaultT>): RequestResult<TComposable, PostStudioPagesResponse | DefaultT, DefaultT> => (options.client ?? client).post<TComposable, PostStudioPagesResponse | DefaultT, PostStudioPagesError, DefaultT>({
     security: [{ scheme: 'bearer', type: 'http' }],

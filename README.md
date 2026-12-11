@@ -65,7 +65,7 @@ bun run api-client:generate
 | `/dashboard/inventory` | signed in | Redeem codes (`?code=` prefills) and owned exclusives |
 | `/dashboard/accounts` | signed in | Linked Minecraft accounts |
 | `/dashboard/settings`, `/dashboard/apikeys` | signed in | Account (Discord profile, delete account) and API keys |
-| `/dashboard/studio`, `/dashboard/studio/<pageId>/…` | page members, admins | Creator Studio: items, variants, shop image capture for cosmetics, collections, redeem codes, grants, members, page profile. "My pages" lists only your own pages (admins: plus the official page); admins open any other page from Moderation → Pages → Manage |
+| `/dashboard/studio`, `/dashboard/studio/<pageId>/…` | page members, admins | Creator Studio: items, variants, shop image capture for cosmetics, collections, redeem codes, grants, members, page profile. "My pages" lists only your own pages (admins: plus the official page); the **All pages** button next to it takes moderators and admins to Moderation → Pages, where admins open any other page with Manage |
 | `/dashboard/moderation`, `…/pages`, `…/reports`, `…/users` | moderators, admins | Review queue, page profile reviews, reports, bans |
 | `/dashboard/admin/users`, `/dashboard/admin/audit-log` | admins | Roles, account deletion, audit log |
 | `/dashboard/admin/releases`, `…/new`, `…/<version>` | admins | Publish mod releases (new GitLab release or import an existing one), changelog, build and Modrinth status, retry |

@@ -202,7 +202,7 @@ watch(tab, (value) => {
 				v-else-if="!feedLoading"
 				icon="i-lucide-bell-off"
 				title="Nothing here yet"
-				description="Follow partner and community pages to see their new capes and cosmetics here."
+				description="Follow pages in the shop to see their new capes and cosmetics here."
 				:actions="[{ label: 'Browse community pages', to: '/shop/community', icon: 'i-lucide-users' }]"
 			/>
 			<div v-if="feedLoaded && (feedHasMore || feedLoading)" class="flex justify-center">
@@ -252,7 +252,7 @@ watch(tab, (value) => {
 				v-else-if="!pagesLoading"
 				icon="i-lucide-store"
 				title="You don't follow any pages yet"
-				description="Open a partner or community page and click Follow."
+				description="Open a page in the shop and click Follow."
 				:actions="[{ label: 'Partner pages', to: '/shop/partner', icon: 'i-lucide-handshake' }]"
 			/>
 		</section>

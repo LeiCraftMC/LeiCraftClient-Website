@@ -31,7 +31,7 @@ You can also click **Equip on …** (with your Minecraft name). This puts the it
 ### Likes, follows and your feed
 
 - Click the **heart** on an item to like it. Likes are public as a count and help good items show up higher in the shop.
-- Open a partner or community page and click **Follow**. New items of the pages you follow show up in **From pages you follow** on the [shop](/shop), and they rank higher in **Recommended for you**.
+- Open a page in the shop and click **Follow**. New items of the pages you follow show up in **From pages you follow** on the [shop](/shop), and they rank higher in **Recommended for you**. You follow the official LeiCraftClient page from the start. To unfollow it, click **Following** on [its page](/shop/official).
 - **Following & likes** at the top of the shop ([/shop/following](/shop/following)) lists your feed, the pages you follow and everything you liked.
 
 Liking and following are on the website only for now.
