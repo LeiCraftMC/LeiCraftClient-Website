@@ -79,10 +79,8 @@ const form = reactive<ProductForm>({
 	preview_camera: null,
 });
 
-function resetForm() {
-	const current = product.value;
-	if (!current) return;
-	Object.assign(form, {
+function formOf(current: ManagedProduct): ProductForm {
+	return {
 		name: current.name,
 		description: current.description,
 		availability: current.availability,
@@ -92,10 +90,31 @@ function resetForm() {
 		texture: current.texture,
 		preview: current.preview,
 		preview_camera: current.preview_camera,
-	} satisfies ProductForm);
+	};
 }
 
-watch(product, resetForm, { immediate: true });
+/** Back to the saved item (Discard, and after Save). */
+function resetForm() {
+	const current = product.value;
+	if (current) Object.assign(form, formOf(current));
+}
+
+// Any other reload (e.g. after a variant changed) keeps unsaved edits, a just captured shop image
+// included: a field takes the new value only while it still has the one it was loaded with.
+watch(
+	product,
+	(current, previous) => {
+		if (!current) return;
+		const next = formOf(current);
+		const before = previous ? formOf(previous) : null;
+		for (const key of Object.keys(next) as Array<keyof ProductForm>) {
+			if (!before || JSON.stringify(form[key]) === JSON.stringify(before[key])) {
+				Object.assign(form, { [key]: next[key] });
+			}
+		}
+	},
+	{ immediate: true },
+);
 
 const dirty = computed(() => {
 	const current = product.value;
@@ -153,6 +172,8 @@ async function save() {
 		color: "success",
 	});
 	await refresh();
+	// the saved values as the server stored them (e.g. the trimmed name)
+	resetForm();
 }
 
 // Publish / unpublish

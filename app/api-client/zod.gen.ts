@@ -5395,7 +5395,8 @@ export const zGetAdminReleasesByVersionResponse = z.object({
 
 export const zPutAdminReleasesByVersionBody = z.object({
     title: z.string().max(120).optional(),
-    changelog: z.string().max(10000).optional()
+    changelog: z.string().max(10000).optional(),
+    minecraft_version: z.string().regex(/^[0-9][0-9A-Za-z.+_-]{0,31}$/).optional()
 });
 
 export const zPutAdminReleasesByVersionPath = z.object({

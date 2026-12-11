@@ -3,6 +3,7 @@
  * The signed-in user's social side of the shop: the feed of followed pages (newest first), the
  * followed pages and the liked items. Protected route (auth.global.ts).
  */
+import { useSocialStore } from "~/composables/stores/useSocialStore";
 import type { FeedItem, FollowedPage, LikedItem } from "~/utils/types";
 
 usePageSeo({
@@ -39,6 +40,12 @@ const tabItems = [
 	{ label: "Liked", value: "liked", icon: "i-lucide-heart" },
 ];
 
+/** Appends a further page, without items already shown (the lists can shift between pages). */
+function appendNew<T extends { product: { id: number } }>(list: T[], page: T[]) {
+	const shown = new Set(list.map((item) => item.product.id));
+	return [...list, ...page.filter((item) => !shown.has(item.product.id))];
+}
+
 // Feed
 const feedType = ref<"all" | "cape" | "cosmetic">("all");
 const feed = ref<FeedItem[]>([]);
@@ -46,8 +53,12 @@ const feedHasMore = ref(false);
 const feedLoading = ref(false);
 // the empty state only after the first answer, not while the page is still loading
 const feedLoaded = ref(false);
+// only the newest request may change the list (a type switch wins over an older one)
+let feedGeneration = 0;
 
 async function loadFeed(reset: boolean) {
+	if (!reset && feedLoading.value) return;
+	const request = reset ? ++feedGeneration : feedGeneration;
 	feedLoading.value = true;
 	const res = await useAPI((api) =>
 		api.getAccountFollowsFeed({
@@ -58,45 +69,77 @@ async function loadFeed(reset: boolean) {
 			},
 		}),
 	);
+	if (request !== feedGeneration) return;
 	feedLoading.value = false;
 	feedLoaded.value = true;
 	if (!res.success) {
 		toast.add({ title: "Failed to load your feed", description: res.message, color: "error" });
 		return;
 	}
-	feed.value = reset ? res.data : [...feed.value, ...res.data];
+	feed.value = reset ? res.data : appendNew(feed.value, res.data);
 	feedHasMore.value = res.data.length === PAGE_SIZE;
 }
 
-// Followed pages
-const { data: pages, loading: pagesLoading } = await useAPILazyAsyncData<FollowedPage[]>(
-	"following-pages",
-	async () => {
-		const res = await useAPI((api) => api.getAccountFollows({ query: { limit: 100 } }));
-		return res.success ? res.data : [];
-	},
-);
+// Followed pages (null when the load failed)
+const {
+	data: pages,
+	loading: pagesLoading,
+	refresh: refreshPages,
+} = await useAPILazyAsyncData<FollowedPage[] | null>("following-pages", async () => {
+	const res = await useAPI((api) => api.getAccountFollows({ query: { limit: 100 } }));
+	if (!res.success) {
+		if (import.meta.client) {
+			toast.add({ title: "Failed to load your pages", description: res.message, color: "error" });
+		}
+		return null;
+	}
+	return res.data;
+});
 
 // Liked items
 const liked = ref<LikedItem[]>([]);
 const likedHasMore = ref(false);
 const likedLoading = ref(false);
 const likedLoaded = ref(false);
+let likedGeneration = 0;
 
 async function loadLiked(reset: boolean) {
+	if (!reset && likedLoading.value) return;
+	const request = reset ? ++likedGeneration : likedGeneration;
 	likedLoading.value = true;
 	const res = await useAPI((api) =>
 		api.getAccountLikes({ query: { limit: PAGE_SIZE, offset: reset ? 0 : liked.value.length } }),
 	);
+	if (request !== likedGeneration) return;
 	likedLoading.value = false;
 	likedLoaded.value = true;
 	if (!res.success) {
 		toast.add({ title: "Failed to load your likes", description: res.message, color: "error" });
 		return;
 	}
-	liked.value = reset ? res.data : [...liked.value, ...res.data];
+	liked.value = reset ? res.data : appendNew(liked.value, res.data);
 	likedHasMore.value = res.data.length === PAGE_SIZE;
 }
+
+// A like or follow changed on another tab: that list is reloaded when its tab opens again, so it
+// neither misses the new entry nor shows the removed one. (On its own tab a toggle keeps the tile,
+// with its heart or button updated.)
+const social = useSocialStore();
+let feedStale = false;
+let likedStale = false;
+// (`before` is undefined on the store's first load, which changes nothing.)
+watch(
+	() => social.data.value?.follows,
+	(_now, before) => {
+		if (before !== undefined && tab.value !== "feed") feedStale = true;
+	},
+);
+watch(
+	() => social.data.value?.likes,
+	(_now, before) => {
+		if (before !== undefined && tab.value !== "liked") likedStale = true;
+	},
+);
 
 onMounted(() => {
 	loadFeed(true);
@@ -104,7 +147,15 @@ onMounted(() => {
 });
 watch(feedType, () => loadFeed(true));
 watch(tab, (value) => {
-	if (value === "liked" && !likedLoaded.value) loadLiked(true);
+	if (value === "feed" && feedStale) {
+		feedStale = false;
+		loadFeed(true);
+	}
+	if (value === "liked" && (!likedLoaded.value || likedStale)) {
+		likedStale = false;
+		loadLiked(true);
+	}
+	if (value === "pages" && pages.value === null && !pagesLoading.value) refreshPages();
 });
 </script>
 
@@ -191,6 +242,12 @@ watch(tab, (value) => {
 					<CatalogFollowButton :page-id="entry.page.id" :count="entry.page.follower_count" size="sm" />
 				</div>
 			</div>
+			<UEmpty
+				v-else-if="!pagesLoading && pages === null"
+				icon="i-lucide-cloud-off"
+				title="Your pages could not be loaded"
+				:actions="[{ label: 'Try again', icon: 'i-lucide-rotate-cw', onClick: () => refreshPages() }]"
+			/>
 			<UEmpty
 				v-else-if="!pagesLoading"
 				icon="i-lucide-store"

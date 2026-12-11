@@ -1461,7 +1461,7 @@ export const getAdminReleasesByVersion = <TComposable extends Composable = '$fet
 /**
  * Edit release
  *
- * Change the title and the changelog (markdown). The GitLab release notes follow the changelog, best effort — the website's record is the source of truth.
+ * Change the title, the changelog (markdown) or the Minecraft version. The GitLab release notes follow the changelog, best effort — the website's record is the source of truth.
  */
 export const putAdminReleasesByVersion = <TComposable extends Composable = '$fetch', DefaultT extends PutAdminReleasesByVersionResponse = PutAdminReleasesByVersionResponse>(options: Options<TComposable, PutAdminReleasesByVersionData, PutAdminReleasesByVersionResponse, DefaultT>): RequestResult<TComposable, PutAdminReleasesByVersionResponse | DefaultT, DefaultT> => (options.client ?? client).put<TComposable, PutAdminReleasesByVersionResponse | DefaultT, PutAdminReleasesByVersionError, DefaultT>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -1476,7 +1476,7 @@ export const putAdminReleasesByVersion = <TComposable extends Composable = '$fet
 /**
  * Retry release
  *
- * Put a failed build or a failed Modrinth publish back into its queue: a failed build is re-checked against GitLab (e.g. after its pipeline was retried there), a failed Modrinth publish is attempted again.
+ * Put a failed build or a failed Modrinth publish back into its queue: a failed build is re-checked against GitLab (e.g. after its pipeline was retried there), a failed Modrinth publish is attempted again. A published release without a Minecraft version has it read from the tag again, right away.
  */
 export const postAdminReleasesByVersionRetry = <TComposable extends Composable = '$fetch', DefaultT extends PostAdminReleasesByVersionRetryResponse = PostAdminReleasesByVersionRetryResponse>(options: Options<TComposable, PostAdminReleasesByVersionRetryData, PostAdminReleasesByVersionRetryResponse, DefaultT>): RequestResult<TComposable, PostAdminReleasesByVersionRetryResponse | DefaultT, DefaultT> => (options.client ?? client).post<TComposable, PostAdminReleasesByVersionRetryResponse | DefaultT, PostAdminReleasesByVersionRetryError, DefaultT>({
     security: [{ scheme: 'bearer', type: 'http' }],

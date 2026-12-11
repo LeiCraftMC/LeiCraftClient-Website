@@ -25,10 +25,10 @@ const state = social.data;
 const liked = computed(() => state.value?.likes.includes(props.productId) ?? false);
 // shared across every tile of this product, so all show the newest count
 const count = computed(() => social.likeCount(props.productId, props.count));
+// A fixed action: `aria-pressed` carries the state ("Like X, toggle button, pressed").
 const label = computed(() => {
-	const action = liked.value ? "Remove like" : "Like";
 	const target = props.productName ? ` ${props.productName}` : "";
-	return `${action}${target} (${count.value} ${count.value === 1 ? "like" : "likes"})`;
+	return `Like${target} (${count.value} ${count.value === 1 ? "like" : "likes"})`;
 });
 
 const busy = ref(false);
@@ -45,7 +45,7 @@ async function toggle() {
 	if (busy.value) return;
 
 	busy.value = true;
-	const result = await social.setLiked(props.productId, !liked.value);
+	const result = await social.setLiked(props.productId, !liked.value, props.count);
 	busy.value = false;
 
 	if (!result.success) {

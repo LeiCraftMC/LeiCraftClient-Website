@@ -7,7 +7,9 @@
  * Server renders show the signed-out state and fill in afterwards. Clear it on logout.
  *
  * It also remembers the newest like and follower counts the API returned on a toggle, so every
- * tile of the same item (and the product page's stats) shows the same number.
+ * tile of the same item (and the product page's stats) shows the same number. Each is kept with
+ * the count the page showed before the toggle (`base`): once newer data shows another count, that
+ * one wins, so a toggle doesn't freeze the number for the rest of the session.
  */
 import { BasicAbstractStore } from "~/utils/abstractStore";
 
@@ -16,9 +18,18 @@ export interface SocialState {
 	follows: number[];
 }
 
+interface ToggledCount {
+	count: number;
+	base: number;
+}
+
 interface SocialCounts {
-	products: Record<number, number>;
-	pages: Record<number, number>;
+	products: Record<number, ToggledCount>;
+	pages: Record<number, ToggledCount>;
+}
+
+function newest(entry: ToggledCount | undefined, fallback: number) {
+	return entry && entry.base === fallback ? entry.count : fallback;
 }
 
 class SocialStore extends BasicAbstractStore<SocialState> {
@@ -58,18 +69,24 @@ class SocialStore extends BasicAbstractStore<SocialState> {
 		return this.useRaw().value?.follows.includes(pageId) ?? false;
 	}
 
-	/** The newest known like count of a product: from the last toggle, else `fallback`. */
+	/**
+	 * The newest known like count of a product: from the last toggle while `fallback` (the count
+	 * the caller's data has) is still the one from before it, else `fallback`.
+	 */
 	likeCount(productId: number, fallback: number) {
-		return this.counts.value.products[productId] ?? fallback;
+		return newest(this.counts.value.products[productId], fallback);
 	}
 
-	/** The newest known follower count of a page: from the last toggle, else `fallback`. */
+	/** The newest known follower count of a page; see [likeCount]. */
 	followerCount(pageId: number, fallback: number) {
-		return this.counts.value.pages[pageId] ?? fallback;
+		return newest(this.counts.value.pages[pageId], fallback);
 	}
 
-	/** Likes or unlikes a product and returns the API result (with the new like count). */
-	async setLiked(productId: number, liked: boolean) {
+	/**
+	 * Likes or unlikes a product and returns the API result (with the new like count). `base` is
+	 * the count the caller's data has.
+	 */
+	async setLiked(productId: number, liked: boolean, base: number) {
 		const result = await useAPI(
 			(api) =>
 				liked
@@ -79,7 +96,7 @@ class SocialStore extends BasicAbstractStore<SocialState> {
 		);
 		if (result.success) {
 			if (result.data.like_count !== null) {
-				this.counts.value.products[productId] = result.data.like_count;
+				this.counts.value.products[productId] = { count: result.data.like_count, base };
 			}
 			await this.patch("likes", productId, result.data.liked);
 		}
@@ -87,7 +104,7 @@ class SocialStore extends BasicAbstractStore<SocialState> {
 	}
 
 	/** Follows or unfollows a page and returns the API result (with the new follower count). */
-	async setFollowing(pageId: number, following: boolean) {
+	async setFollowing(pageId: number, following: boolean, base: number) {
 		const result = await useAPI(
 			(api) =>
 				following
@@ -97,7 +114,7 @@ class SocialStore extends BasicAbstractStore<SocialState> {
 		);
 		if (result.success) {
 			if (result.data.follower_count !== null) {
-				this.counts.value.pages[pageId] = result.data.follower_count;
+				this.counts.value.pages[pageId] = { count: result.data.follower_count, base };
 			}
 			await this.patch("follows", pageId, result.data.following);
 		}

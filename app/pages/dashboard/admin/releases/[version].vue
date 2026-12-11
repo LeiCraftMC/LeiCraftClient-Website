@@ -113,6 +113,56 @@ async function retry() {
 	toast.add({ title: "Retry started", icon: "i-lucide-rotate-cw", color: "success" });
 }
 
+// ── Minecraft version ─────────────────────────────────────────────────────────────────────────
+// Read from the tag's gradle.properties after the build. Without it the mod's update check skips
+// the release, so a release it couldn't be read for gets a retry and a field to set it by hand.
+
+const missingMinecraftVersion = computed(
+	() => release.data.value?.status === "published" && release.data.value.minecraft_version === null,
+);
+const minecraftInput = ref("");
+const settingMinecraft = ref(false);
+
+async function rereadMinecraftVersion() {
+	retrying.value = true;
+	const res = await useAPI((api) =>
+		api.postAdminReleasesByVersionRetry({ path: { version: version.value } }),
+	);
+	retrying.value = false;
+
+	if (!res.success) {
+		toast.add({ title: "Still not readable", description: res.message, color: "error" });
+		return;
+	}
+	release.data.value = res.data;
+	toast.add({
+		title: `Minecraft ${res.data.minecraft_version ?? "version"} read from the tag`,
+		icon: "i-lucide-check",
+		color: "success",
+	});
+}
+
+async function setMinecraftVersion() {
+	const value = minecraftInput.value.trim();
+	if (!value) return;
+	settingMinecraft.value = true;
+	const res = await useAPI((api) =>
+		api.putAdminReleasesByVersion({
+			path: { version: version.value },
+			body: { minecraft_version: value },
+		}),
+	);
+	settingMinecraft.value = false;
+
+	if (!res.success) {
+		toast.add({ title: "Could not set the version", description: res.message, color: "error" });
+		return;
+	}
+	release.data.value = res.data;
+	minecraftInput.value = "";
+	toast.add({ title: `Set to Minecraft ${value}`, icon: "i-lucide-check", color: "success" });
+}
+
 const deleteOpen = ref(false);
 
 async function deleteRelease() {
@@ -217,6 +267,49 @@ const breadcrumbItems = computed(() => [
 								<dd class="text-white">
 									{{ release.data.value.channel === "stable" ? "Stable" : "Pre-release" }}
 								</dd>
+							</div>
+
+							<div class="flex items-center justify-between gap-3 px-6 py-3">
+								<dt class="text-slate-400">Minecraft</dt>
+								<dd v-if="release.data.value.minecraft_version" class="text-white">
+									{{ release.data.value.minecraft_version }}
+								</dd>
+								<dd v-else-if="missingMinecraftVersion">
+									<UBadge color="warning" variant="subtle">Unknown</UBadge>
+								</dd>
+								<dd v-else class="text-slate-500">After the build</dd>
+							</div>
+
+							<div v-if="missingMinecraftVersion" class="space-y-3 px-6 py-3">
+								<UAlert
+									color="warning"
+									variant="subtle"
+									icon="i-lucide-triangle-alert"
+									description="It couldn't be read from the tag's gradle.properties. Until it is known, the mod's update check doesn't offer this release."
+								/>
+								<UButton
+									icon="i-lucide-rotate-cw"
+									color="neutral"
+									variant="outline"
+									size="sm"
+									block
+									:loading="retrying"
+									@click="rereadMinecraftVersion"
+								>
+									Read it from the tag again
+								</UButton>
+								<form class="flex gap-2" @submit.prevent="setMinecraftVersion">
+									<UInput
+										v-model="minecraftInput"
+										placeholder="Set by hand, e.g. 26.4"
+										aria-label="Minecraft version"
+										size="sm"
+										class="flex-1"
+									/>
+									<UButton type="submit" size="sm" :loading="settingMinecraft" :disabled="!minecraftInput.trim()">
+										Set
+									</UButton>
+								</form>
 							</div>
 
 							<div class="flex items-center justify-between gap-3 px-6 py-3">

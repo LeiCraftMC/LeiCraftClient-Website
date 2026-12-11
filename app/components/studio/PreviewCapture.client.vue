@@ -222,7 +222,11 @@ function release(target: SkinViewer | null) {
 	}
 }
 
+// Set when the editor is left; a capture still running stops before it renders or uploads.
+let disposed = false;
+
 onBeforeUnmount(() => {
+	disposed = true;
 	resizeObserver?.disconnect();
 	release(viewer);
 	viewer = null;
@@ -250,6 +254,7 @@ async function renderPNG(camera: PreviewCamera): Promise<Blob> {
 	const target = offscreen;
 
 	await loadScene(target);
+	if (disposed) throw new Error("The editor was closed.");
 	applyCamera(target, camera);
 	target.render();
 	return await new Promise<Blob>((resolve, reject) => {
@@ -266,6 +271,7 @@ async function capture() {
 	try {
 		const camera = readCamera();
 		const blob = await renderPNG(camera);
+		if (disposed) return;
 		const file = new File([blob], "preview.png", { type: "image/png" });
 
 		const res = await useAPI((api) => api.postStudioAssets({ body: { file, kind: "image" } }));
@@ -275,6 +281,7 @@ async function capture() {
 		}
 		emit("captured", { id: res.data.asset.id, url: res.data.asset.url }, camera);
 	} catch (error) {
+		if (disposed) return;
 		toast.add({
 			title: "Capture failed",
 			description: (error as Error).message,

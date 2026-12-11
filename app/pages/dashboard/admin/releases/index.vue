@@ -77,6 +77,15 @@ const columns: TableColumn<ManagedRelease>[] = [
 						</span>
 						<span class="flex items-center gap-2 text-xs text-slate-500">
 							<span class="font-mono">v{{ row.original.version }}</span>
+							<span v-if="row.original.minecraft_version">· Minecraft {{ row.original.minecraft_version }}</span>
+							<UBadge
+								v-else-if="row.original.status === 'published'"
+								color="warning"
+								variant="subtle"
+								size="sm"
+							>
+								Minecraft unknown
+							</UBadge>
 							<UBadge
 								v-if="row.original.channel === 'pre-release'"
 								color="neutral"

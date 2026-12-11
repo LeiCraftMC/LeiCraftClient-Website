@@ -73,7 +73,7 @@ Once a cosmetic has a variant, the **Shop image** card shows it on a see-through
 4. Click **Capture shop image**. The image (512×512, transparent background) replaces the shop image in **Details**.
 5. Click **Save**.
 
-The angle is saved with the item. If you change a variant later, open the card and click **Capture shop image** again — **Saved angle** brings back the angle of the current image. On a community page, a new shop image is checked by a moderator like any other change.
+The angle is saved with the item. If you change a variant later, open the card and click **Capture shop image** again — **Angle of the current image** brings back the angle it was shot from. On a community page, a new shop image is checked by a moderator like any other change.
 
 ### Save
 

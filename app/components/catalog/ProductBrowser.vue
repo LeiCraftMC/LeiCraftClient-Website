@@ -90,9 +90,15 @@ const products = ref<Product[]>([...(initial.data.value ?? [])]);
 const hasMore = ref(products.value.length === props.pageSize);
 const loading = ref(false);
 
+// Only the newest request may change the list: a reload (new filter, sort or search) wins over
+// a "load more" or an older reload still on its way.
+let generation = 0;
+
 async function reload() {
+	const request = ++generation;
 	loading.value = true;
 	const page = await fetchPage(0);
+	if (request !== generation) return;
 	loading.value = false;
 	if (!page) return;
 	products.value = page;
@@ -100,11 +106,16 @@ async function reload() {
 }
 
 async function loadMore() {
+	if (loading.value) return;
+	const request = generation;
 	loading.value = true;
 	const page = await fetchPage(products.value.length);
+	if (request !== generation) return;
 	loading.value = false;
 	if (!page) return;
-	products.value.push(...page);
+	// Scores and like counts change between pages, so an item can move into the next page too.
+	const shown = new Set(products.value.map((product) => product.id));
+	products.value.push(...page.filter((product) => !shown.has(product.id)));
 	hasMore.value = page.length === props.pageSize;
 }
 

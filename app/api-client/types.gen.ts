@@ -10010,6 +10010,10 @@ export type PutAdminReleasesByVersionData = {
     body?: {
         title?: string;
         changelog?: string;
+        /**
+         * Set by hand when it couldn't be read from the tag's gradle.properties — the mod's update check only offers releases with one
+         */
+        minecraft_version?: string;
     };
     path: {
         /**
@@ -10110,6 +10114,14 @@ export type PostAdminReleasesByVersionRetryErrors = {
         success: false;
         code: 404;
         message: 'Release not found';
+    };
+    /**
+     * The Minecraft version still can't be read from the tag; set it by hand instead
+     */
+    503: {
+        success: false;
+        code: 503;
+        message: 'The Minecraft version still can\'t be read from the tag; set it by hand instead';
     };
 };
 

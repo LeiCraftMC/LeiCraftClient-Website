@@ -37,7 +37,7 @@ async function toggle() {
 	if (busy.value) return;
 
 	busy.value = true;
-	const result = await social.setFollowing(props.pageId, !following.value);
+	const result = await social.setFollowing(props.pageId, !following.value, props.count);
 	busy.value = false;
 
 	if (!result.success) {
